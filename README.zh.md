@@ -8,7 +8,7 @@
     <a href="README.md">English</a> | <a>中文</a>
   </p>
   <p align="center">
-    <a href="https://unitreerobotics.github.io/unitree_robotskills/" target="_blank"><b>🌐 项目主页</b></a>
+    <a href="https://hengguo-boop.github.io/unitree_robotskills.github.io/" target="_blank"><b>🌐 项目主页</b></a>
   </p>
   <p align="center">
     <img src="https://img.shields.io/badge/License-Apache--2.0-blue.svg" alt="License">
