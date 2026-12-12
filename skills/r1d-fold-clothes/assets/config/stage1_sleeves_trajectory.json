@@ -1,0 +1,287 @@
+{
+ "note": "Stage 1 (fold both sleeves) trajectory that worked on the real R1-D on 2026-12-11; operator confirmed. Each block under right/left is one `bash r1d eef exec` input. Valid while the shirt is laid as it was then (collar towards the robot, cuff corners at about x 0.33). ALWAYS look at the wrist image after `align` and correct x/y before `grasp`.",
+ "lift_m": 0.588,
+ "head_pitch": 0.565,
+ "order": [
+  "right",
+  "left"
+ ],
+ "align_rule": "At z 0.638-0.640 the midpoint between the two open fingertips lies about 1 cm inside the cuff corner, and the corner is 1-2 cm behind the fingertip line. 1280x960 wrist image: right corner at about (738,650), left corner at about (578,602).",
+ "accept_grasp": "opening >= 0.030 (empty: left 0.020, right 0.023); otherwise open, raise and grasp again. Ignore `holding`: false for thin cloth.",
+ "right": {
+  "align": {
+   "note": "S1 right align",
+   "segments": [
+    {
+     "side": "right",
+     "speed": 0.08,
+     "waypoints": [
+      {
+       "pos": [
+        0.339,
+        -0.285,
+        0.68
+       ],
+       "rpy_deg": [
+        0,
+        42,
+        25
+       ],
+       "linear": false,
+       "gripper": 1.0
+      },
+      {
+       "pos": [
+        0.339,
+        -0.285,
+        0.638
+       ],
+       "rpy_deg": [
+        0,
+        42,
+        25
+       ],
+       "linear": false
+      }
+     ]
+    }
+   ]
+  },
+  "grasp": {
+   "note": "S1 right grasp",
+   "segments": [
+    {
+     "side": "right",
+     "speed": 0.04,
+     "waypoints": [
+      {
+       "pos": [
+        0.339,
+        -0.285,
+        0.626
+       ],
+       "rpy_deg": [
+        0,
+        42,
+        25
+       ],
+       "linear": false,
+       "gripper": "grasp"
+      }
+     ]
+    }
+   ]
+  },
+  "fold": {
+   "note": "S1 right fold",
+   "segments": [
+    {
+     "side": "right",
+     "speed": 0.08,
+     "waypoints": [
+      {
+       "pos": [
+        0.339,
+        -0.275,
+        0.66
+       ],
+       "rpy_deg": [
+        0,
+        42,
+        25
+       ],
+       "linear": false
+      },
+      {
+       "pos": [
+        0.342,
+        -0.2,
+        0.675
+       ],
+       "rpy_deg": [
+        0,
+        42,
+        25
+       ],
+       "linear": false,
+       "min_opening": 0.027
+      },
+      {
+       "pos": [
+        0.345,
+        -0.13,
+        0.645
+       ],
+       "rpy_deg": [
+        0,
+        42,
+        25
+       ],
+       "linear": false,
+       "min_opening": 0.027,
+       "gripper": 1.0
+      },
+      {
+       "pos": [
+        0.345,
+        -0.13,
+        0.7
+       ],
+       "rpy_deg": [
+        0,
+        42,
+        25
+       ],
+       "linear": false
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "left": {
+  "align": {
+   "note": "S1 left align",
+   "segments": [
+    {
+     "side": "left",
+     "speed": 0.08,
+     "waypoints": [
+      {
+       "pos": [
+        0.331,
+        0.177,
+        0.67
+       ],
+       "rpy_deg": [
+        0,
+        35,
+        -25
+       ],
+       "linear": false,
+       "gripper": 1.0
+      },
+      {
+       "pos": [
+        0.331,
+        0.177,
+        0.64
+       ],
+       "rpy_deg": [
+        0,
+        35,
+        -25
+       ],
+       "linear": false
+      }
+     ]
+    }
+   ]
+  },
+  "grasp": {
+   "note": "S1 left grasp",
+   "segments": [
+    {
+     "side": "left",
+     "speed": 0.03,
+     "waypoints": [
+      {
+       "pos": [
+        0.331,
+        0.177,
+        0.62
+       ],
+       "rpy_deg": [
+        0,
+        35,
+        -25
+       ],
+       "linear": false
+      },
+      {
+       "pos": [
+        0.331,
+        0.177,
+        0.613
+       ],
+       "rpy_deg": [
+        0,
+        35,
+        -25
+       ],
+       "linear": false,
+       "gripper": "grasp"
+      }
+     ]
+    }
+   ]
+  },
+  "fold": {
+   "note": "S1 left fold",
+   "segments": [
+    {
+     "side": "left",
+     "speed": 0.06,
+     "waypoints": [
+      {
+       "pos": [
+        0.333,
+        0.168,
+        0.65
+       ],
+       "rpy_deg": [
+        0,
+        35,
+        -25
+       ],
+       "linear": false,
+       "min_opening": 0.027
+      },
+      {
+       "pos": [
+        0.34,
+        0.1,
+        0.675
+       ],
+       "rpy_deg": [
+        0,
+        35,
+        -25
+       ],
+       "linear": false,
+       "min_opening": 0.027
+      },
+      {
+       "pos": [
+        0.345,
+        0.04,
+        0.645
+       ],
+       "rpy_deg": [
+        0,
+        35,
+        -25
+       ],
+       "linear": false,
+       "min_opening": 0.027,
+       "gripper": 1.0
+      },
+      {
+       "pos": [
+        0.345,
+        0.04,
+        0.7
+       ],
+       "rpy_deg": [
+        0,
+        35,
+        -25
+       ],
+       "linear": false
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

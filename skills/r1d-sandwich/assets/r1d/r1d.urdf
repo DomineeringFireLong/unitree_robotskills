@@ -621,7 +621,7 @@
     <parent link="left_wrist_roll_link"/>
     <child link="left_wrist_pitch_link"/>
     <axis xyz="0 1 0"/>
-    <limit lower="-0.5236" upper="0.5236" effort="10" velocity="37.7"/>
+    <limit lower="-0.7854" upper="0.5236" effort="10" velocity="37.7"/>
   </joint>
   <link name="left_wrist_yaw_link">
     <inertial>
@@ -936,7 +936,7 @@
     <parent link="right_wrist_roll_link"/>
     <child link="right_wrist_pitch_link"/>
     <axis xyz="0 1 0"/>
-    <limit lower="-0.5236" upper="0.5326" effort="10" velocity="37.7"/>
+    <limit lower="-0.7854" upper="0.5326" effort="10" velocity="37.7"/>
   </joint>
   <link name="right_wrist_yaw_link">
     <inertial>

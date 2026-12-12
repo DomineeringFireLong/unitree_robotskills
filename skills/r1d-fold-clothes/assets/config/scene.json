@@ -1,0 +1,19 @@
+{
+ "_doc": "Base frame of R1-D (x fwd, y left, z up, metres). table_z = table top. Sim uses every field; on the real robot only table_z / table_x_min / *_min_above_table are enforced (scene collision floor), the rest are layout hints for the operator and the prompts.",
+ "lift_m": 0.522,
+ "table_z": 0.595,
+ "table_x_min": 0.2,
+ "tcp_min_above_table": 0.015,
+ "link_min_above_table": 0.05,
+ "cloth": {
+  "x_min": 0.30,
+  "x_max": 0.58,
+  "y_half": 0.22,
+  "thickness": 0.006
+ },
+ "_cloth_note": "Where the cloth lies for route A (a small garment that fits 28 x 44 cm, long side along y, on an anti-slip mat). Sim only: the toy world in src/robot/simworld.py starts from this rectangle. On the real robot the operator lays the cloth out and the run starts with a `look`. Route B (a flat adult T-shirt) uses assets/config/scene_tshirt.json.",
+ "_layout_note": "Base frame z: floor = -0.155 (wheel/caster mesh bottoms, URDF). table_z = 0.75 m table - 0.155 = 0.595. Route A is fixed at lift 0.60 (2026-12-09): every fold waypoint in references/TASK_FOLD.md was checked with the planner at lift 0.60. Route B runs at 0.65 because its lateral tugs are over the 2.5 Nm shoulder-yaw line at 0.60.",
+ "floor_z": -0.155,
+ "table_height_from_floor": 0.75,
+ "_table_edge_note": "2026-11-16: chassis front (x=0.227) flush with the table edge; table_x_min 0.20 leaves margin for an overhanging top"
+}

@@ -198,6 +198,9 @@ Agent 必须遵守的规则是 [SKILL.zh.md](SKILL.zh.md) 里的“硬规则”�
 顶层按 [Agent Skills 规范](https://agentskills.io/specification) 组织：`SKILL.md` 加上 `scripts/`、
 `references/` 和 `assets/`。
 
+[R1-D 叠衣服技能](../r1d-fold-clothes/README.zh.md)链接到本技能的 `src/ik/`、`src/robot/` 里除 `simworld.py`
+以外的所有文件，以及 `assets/r1d/`。改动这些文件会同时影响两个技能；在真机上运行任一技能之前，两边都要先预演。
+
 | 路径 | 内容 |
 | --- | --- |
 | [SKILL.md](SKILL.md)、[SKILL.zh.md](SKILL.zh.md) | Agent 流程：单次运行、硬规则、什么任务读什么文档 |

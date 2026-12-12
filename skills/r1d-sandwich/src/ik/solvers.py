@@ -44,8 +44,9 @@ class IKWeights:
         default_factory=lambda: {"lift_stage1_joint": 30.0, "waist_yaw_joint": 3.0}
     )
     # Multipliers on `posture` by joint kind (name without side / "_joint"); missing kinds count 1.
-    # ANTHRO_POSTURE makes the pull human-like instead of a uniform joint distance.
-    posture_scale: dict[str, float] = field(default_factory=dict)
+    # ANTHRO_POSTURE makes the pull human-like instead of a uniform joint distance. It is always on (operator
+    # requirement, 2026-12-12: no "duck" arms with the upper arm swung out); not a switch.
+    posture_scale: dict[str, float] = field(default_factory=lambda: dict(ANTHRO_POSTURE))
 
     def smooth_vector(self, names: list[str]) -> np.ndarray:
         return np.array([self.smooth * self.joint_smooth_scale.get(n, 1.0) for n in names])

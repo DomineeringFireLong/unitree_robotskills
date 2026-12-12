@@ -1,0 +1,214 @@
+{
+  "note": "Fixed T-shirt fold procedure, transcribed frame by frame from the operator's reference video. Order: pinch the two SIDE edges at the sleeve line -> sweep both sides inward -> fold the near half up -> grip the folded bundle -> lift, carry, place. 2026-12-10 revision: the pinch moved from x 0.52 (the FAR end of the cloth) to x 0.30 (the sleeve line near the robot). The operator's correction: '你现在抓错了 你为什么抓到上面的 衣角不是在下面呢?'",
+  "source": "/home/unitree/clips/fold_clothes_file000/cam_left_high_12-32s.mp4 (20 s, 1 fps frames L01-L20)",
+  "prior_2026-12-11": {
+    "doc": "assets/prior/g1d_fold_clothes_prior.md",
+    "source": "/home/unitree/clips/fold_clothes_file000/eef_12-32s.npz + combined_12-32s.mp4 (G1-D, pelvis frame; absolute coords NOT transferable) + 抓取参考照片 /home/unitree/音乐/1.png,2.png,3.png",
+    "fingertip_offset_m": 0.135,
+    "fingertip_offset_note": "Operator 2026-12-11: end effector to gripper fingertip is about 13-14 cm. Do NOT treat the TCP height as the cloth height; calibrate a 'pad touches cloth' TCP z at the start of stage 1 (descend 3 mm at a time, watch the wrist camera) and reuse it all run. This contradicts the 2026-12-09 note that the finger links hang only a little below the TCP -- measure, do not assume.",
+    "g1d_laws": {
+      "grasp_z_repeatable": "all 6 demonstration grasps land at z 0.065-0.076 m in the G1 pelvis frame: fix ONE cloth-contact height and reuse it",
+      "lift_during_fold": "z peaks only 4-7 cm above the grasp height -- low drag folds, never a high lift-and-replace",
+      "fold_displacement_m": "9-17 cm perpendicular to the fold line per fold",
+      "speed_mps": "approach 0.38 -> 0.15 -> 0.05-0.08 as the sequence proceeds; slow at the end",
+      "hands_synchronised": "paired grasps within 0.2 s of each other; never one-handed for a two-hand fold",
+      "no_regrip": "open before grasp, then hold until the fold is complete; no mid-fold re-grasps"
+    },
+    "stages": [
+      {"id": 1, "name": "fold sleeves", "grasp": "sleeve tip, 1-1.5 cm inward, multi-layer", "motion": "low inward drag 10-14 cm, z up <=5 cm, 0.05-0.08 m/s"},
+      {"id": 2, "name": "half fold", "grasp": "two near-hem corners 1-2 cm inside, hands >=0.16 m apart", "motion": "both up 5-6 cm, carry to far side, descend 0.700->0.654->cloth z, release together", "fail_mode": "shallow 0.029 grip lets the middle sag into a pile -- opening must be >=0.033 or re-grasp"},
+      {"id": 3, "name": "second fold", "grasp": "re-measure the bundle first, fold along the longer side", "motion": "same two-hand lift-carry-drop as stage 2"},
+      {"id": 4, "name": "move aside", "grasp": "bundle sides", "motion": "lift to 0.70, carry 15-25 cm to free space, descend in two steps, open, home"}
+    ],
+    "workflow": "Each stage is independent: observe head/wrist images -> mark grasp pixels + base-frame x,y -> operator confirms -> move -> summarise before the next stage."
+  },
+  "evidence_frames": {
+    "L01": "shirt flat; the collar V-notch is at the NEAR edge (toward the robot), the hem at the far edge, sleeves out to both sides",
+    "L04-L05": "both grippers descend onto the LEFT and RIGHT side edges at sleeve height, about 60% of the way from the hem to the collar",
+    "L07-L08": "both sides swept inward, sleeves tucked",
+    "L09": "near half folded up, compact rectangle on the table",
+    "L11-L16": "both hands grip the folded bundle and lift it off the table",
+    "L18-L20": "carried nearer the robot, set down, released"
+  },
+
+  "lift_hint": 0.588,
+  "waist_hint": -0.065,
+  "table_z": 0.595,
+
+  "cloth_measured": true,
+  "cloth_default_note": "Measured 2026-12-10 from head-camera pixels projected onto z=0.601 (projection error about +-2 cm). The shirt body runs x 0.15 (collar, near) to 0.58 (hem, far); the sleeve line is x 0.30-0.36, where the cloth is widest (y +0.35 ... -0.19, so the garment sits about 8 cm left of the robot's y=0). Re-measure from the wrist cameras whenever the operator re-lays the shirt.",
+  "cloth_default": {
+    "x_near": 0.15,
+    "x_far": 0.58,
+    "x_sleeve_line": 0.30,
+    "y_left": 0.35,
+    "y_right": -0.19,
+    "thickness_m": 0.006
+  },
+
+  "grasp": {
+    "tcp_z": 0.638,
+    "tcp_z_note": "0.638 is the value that actually grabbed the shirt on 2026-12-09. 0.613-0.618 were tried on 2026-12-10 and every one came up empty (opening stuck at the 0.020/0.028 air baseline): the finger links hang well below the TCP, so the lower command pressed the fingertips into the table (the arm settled 6-7 mm ABOVE the command) and the jaws closed above the fabric.",
+    "pitch_deg": 35,
+    "yaw_deg": 25,
+    "empty_opening": {"left": 0.020, "right": 0.023},
+    "empty_opening_note": "Measured 2026-12-10 with the grippers closed on air. A grasp only counts when left > 0.028 and right > 0.031.",
+    "min_grasp_delta": 0.008,
+    "open_before_grasp": "open both grippers to 1.0 before every documented pinch - closing from a nearly shut grip reads 0.02 and misses the cloth (2026-12-09 lesson)"
+  },
+
+  "limits_learned": {
+    "min_hand_separation_m": 0.12,
+    "min_hand_separation_evidence": "offline plan_both: 12 cm OK, 8 cm refused (self-collision 16 mm < 20 mm between left_dex1_finger_link_2_0 and right_dex1_finger_link_1_0). An S4 carry at 8 cm separation was refused on 2026-12-10 for exactly this.",
+    "self_clearance_m": 0.02,
+    "no_vertical_lift_from_splayed_grip": "from the splayed side-edge grip pose every vertical lift and every single-arm move is refused with a joint branch flip; only inward+up together passes, about 8 cm per step.",
+    "descents_split": "a straight descend at x >= 0.46 is refused with a branch flip (14.7 deg at x 0.52). Split it: carry over at z 0.700, step down to 0.654, then to 0.638.",
+    "reach_x_limit": "at z 0.68 a two-hand staging pose is reachable at x 0.30 but refuses at x 0.32-0.36 (joint jump / out of reach); plan_both from home is the cheapest way to know.",
+    "tcp_vs_finger": "TCP height alone does not tell whether the fingers touch the cloth; the finger links hang below the TCP."
+  },
+
+  "acceptance_help": "Each 'accept' block is checked from the head camera after the step. The rehearsal script only checks that the motion is planable; the accept blocks are for run time.",
+
+  "steps": [
+    {
+      "id": "S0_baseline_home",
+      "kind": "home",
+      "sides": "both",
+      "then": [{"kind": "grip", "side": "left", "action": "close"}, {"kind": "grip", "side": "right", "action": "close"}],
+      "note": "Home the arms, then close both grippers with nothing in them and RECORD the opening as grasp.empty_opening. Open them again afterwards. This is the baseline every grasp is judged against.",
+      "accept": {"records": "empty_opening"}
+    },
+    {
+      "id": "S0b_open",
+      "kind": "grip",
+      "side": "left",
+      "action": "open",
+      "then": [{"kind": "grip", "side": "right", "action": "open"}],
+      "note": "Both grippers fully open before any approach."
+    },
+    {
+      "id": "S1_stage_and_measure",
+      "kind": "both",
+      "speed": 0.08,
+      "linear": false,
+      "left": {"pos": [0.30, 0.30, 0.680], "rpy_deg": [0, 35, -25]},
+      "right": {"pos": [0.30, -0.17, 0.680], "rpy_deg": [0, 35, 25]},
+      "then": [{"kind": "look", "cams": ["left_wrist", "right_wrist"], "z": 0.595}],
+      "note": "Hands above the SLEEVE LINE of the near half (x 0.30), then read the wrist cameras and confirm the cloth edges before descending. The staging pose must sit DIRECTLY ABOVE the pinch point (same x and y); staging away from it leaves the arms on an IK branch where the whole inward sweep is refused.",
+      "accept": {"updates": "cloth_measured = true"}
+    },
+    {
+      "id": "S2_pinch_side_edges",
+      "kind": "both",
+      "speed": 0.05,
+      "linear": false,
+      "left": {"pos": [0.30, 0.30, 0.638], "rpy_deg": [0, 35, -25]},
+      "right": {"pos": [0.30, -0.17, 0.638], "rpy_deg": [0, 35, 25]},
+      "grip": ["left", "right"],
+      "note": "Video step 1: both hands pinch the LEFT and RIGHT side edges at sleeve height on the NEAR half - not the far end, not the hem. Grippers open to 1.0 first.",
+      "accept": {"opening_min": {"left": 0.028, "right": 0.031},
+                 "cloth_moves": "cloth silhouette must change between the before and after frames"}
+    },
+    {
+      "id": "S3a_sweep_inward_1",
+      "kind": "both",
+      "speed": 0.05,
+      "linear": true,
+      "left": {"pos": [0.30, 0.22, 0.648], "rpy_deg": [0, 35, -25]},
+      "right": {"pos": [0.30, -0.11, 0.648], "rpy_deg": [0, 35, 25]},
+      "note": "Video step 2, part 1 of 3. One big sweep is refused with a joint branch flip; 8 cm per step is what the planner accepts. Always lift while sweeping, never inward alone.",
+      "accept": {"cloth_moves": true}
+    },
+    {
+      "id": "S3b_sweep_inward_2",
+      "kind": "both",
+      "speed": 0.05,
+      "linear": true,
+      "left": {"pos": [0.30, 0.15, 0.656], "rpy_deg": [0, 35, -25]},
+      "right": {"pos": [0.30, -0.05, 0.656], "rpy_deg": [0, 35, 25]},
+      "note": "Video step 2, part 2 of 3 - hands 20 cm apart.",
+      "accept": {"cloth_moves": true}
+    },
+    {
+      "id": "S3c_sweep_inward_3",
+      "kind": "both",
+      "speed": 0.05,
+      "linear": true,
+      "left": {"pos": [0.30, 0.11, 0.664], "rpy_deg": [0, 35, -25]},
+      "right": {"pos": [0.30, -0.01, 0.664], "rpy_deg": [0, 35, 25]},
+      "note": "Video step 2, part 3 of 3 - sides tucked, hands 12 cm apart. Do NOT push below 12 cm: the two gripper fingers collide there.",
+      "accept": {"cloth_width_ratio_max": 0.85}
+    },
+    {
+      "id": "S4_fold_near_half_up",
+      "kind": "both",
+      "speed": 0.05,
+      "linear": false,
+      "left": {"pos": [0.46, 0.11, 0.700], "rpy_deg": [0, 35, -25]},
+      "right": {"pos": [0.46, -0.01, 0.700], "rpy_deg": [0, 35, 25]},
+      "then": [
+        {"kind": "both", "speed": 0.05, "linear": false,
+         "left": {"pos": [0.46, 0.11, 0.654], "rpy_deg": [0, 35, -25]},
+         "right": {"pos": [0.46, -0.01, 0.654], "rpy_deg": [0, 35, 25]}},
+        {"kind": "both", "speed": 0.05, "linear": false,
+         "left": {"pos": [0.46, 0.11, 0.638], "rpy_deg": [0, 35, -25]},
+         "right": {"pos": [0.46, -0.01, 0.638], "rpy_deg": [0, 35, 25]}},
+        {"kind": "grip", "side": "left", "action": "open"},
+        {"kind": "grip", "side": "right", "action": "open"},
+        {"kind": "both", "speed": 0.05, "linear": false,
+         "left": {"pos": [0.46, 0.11, 0.700], "rpy_deg": [0, 35, -25]},
+         "right": {"pos": [0.46, -0.01, 0.700], "rpy_deg": [0, 35, 25]}}
+      ],
+      "note": "Video step 3: lift the near half and carry it forward over the far half, step down in two stages (0.654 then 0.638 - a single descend at this x flips the arm branch), lay it down, release, back up.",
+      "accept": {"cloth_depth_m_max": 0.20, "cloth_moves": true}
+    },
+    {
+      "id": "S5_grip_bundle",
+      "kind": "both",
+      "speed": 0.05,
+      "linear": false,
+      "left": {"pos": [0.41, 0.08, 0.700], "rpy_deg": [0, 35, -25]},
+      "right": {"pos": [0.41, -0.04, 0.700], "rpy_deg": [0, 35, 25]},
+      "then": [
+        {"kind": "both", "speed": 0.05, "linear": false,
+         "left": {"pos": [0.41, 0.08, 0.665], "rpy_deg": [0, 35, -25]},
+         "right": {"pos": [0.41, -0.04, 0.665], "rpy_deg": [0, 35, 25]}},
+        {"kind": "both", "speed": 0.05, "linear": false,
+         "left": {"pos": [0.41, 0.08, 0.640], "rpy_deg": [0, 35, -25]},
+         "right": {"pos": [0.41, -0.04, 0.640], "rpy_deg": [0, 35, 25]}},
+        {"kind": "grip", "side": "left", "action": "grasp"},
+        {"kind": "grip", "side": "right", "action": "grasp"}
+      ],
+      "note": "Video step 4a: grip the folded bundle on its two sides, hands 12 cm apart.",
+      "accept": {"opening_min": {"left": 0.028, "right": 0.031}}
+    },
+    {
+      "id": "S6_lift_and_carry",
+      "kind": "both",
+      "speed": 0.05,
+      "linear": false,
+      "left": {"pos": [0.38, 0.08, 0.700], "rpy_deg": [0, 35, -25]},
+      "right": {"pos": [0.38, -0.04, 0.700], "rpy_deg": [0, 35, 25]},
+      "note": "Video step 4b: lift the bundle clear of the table and carry it toward the robot.",
+      "accept": {"cloth_moves": true}
+    },
+    {
+      "id": "S7_place_and_release",
+      "kind": "both",
+      "speed": 0.05,
+      "linear": false,
+      "left": {"pos": [0.36, 0.08, 0.700], "rpy_deg": [0, 35, -25]},
+      "right": {"pos": [0.36, -0.04, 0.700], "rpy_deg": [0, 35, 25]},
+      "then": [
+        {"kind": "both", "speed": 0.05, "linear": false,
+         "left": {"pos": [0.36, 0.08, 0.645], "rpy_deg": [0, 35, -25]},
+         "right": {"pos": [0.36, -0.04, 0.645], "rpy_deg": [0, 35, 25]}},
+        {"kind": "grip", "side": "left", "action": "open"},
+        {"kind": "grip", "side": "right", "action": "open"},
+        {"kind": "home", "sides": "both"}
+      ],
+      "note": "Video step 5: set the bundle down near the robot, release, home.",
+      "accept": {"final": "cloth is a compact rectangle nearer the robot than it started"}
+    }
+  ]
+}
