@@ -12,7 +12,7 @@
     <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache--2.0-blue.svg" alt="License"></a>
     <a href="#demo"><img src="https://img.shields.io/badge/Robots-R1--D%20%7C%20R1--7a%20%7C%20G1--D%20%7C%20...-black" alt="Robots"></a>
     <a href="#skills"><img src="https://img.shields.io/badge/Models-DeepSeek%20%7C%20Qwen%20%7C%20Claude%20%7C%20GPT%20%7C%20...-6A5ACD" alt="Models"></a>
-    <a href="skills/"><img src="https://img.shields.io/badge/Skills-17-2E8B57" alt="Skills"></a>
+    <a href="skills/"><img src="https://img.shields.io/badge/Skills-18-2E8B57" alt="Skills"></a>
   </p>
 </div>
 
@@ -25,7 +25,7 @@
 3. **多款机器人**：支持 [R1-D](https://www.unitree.com/cn/R1-D)、[R1-7a](https://www.unitree.com/cn/R1-7a)、[G1-D](https://www.unitree.com/cn/G1-D) 等，点击型号可查看产品介绍。
 4. **多种模型**：支持 DeepSeek、Qwen、Claude、GPT 等系列模型。
 5. **多种 Agent 框架**：支持 DeepSeek-Harness、Claude Code、Codex 等 Agent 框架。
-6. **多种任务，持续扩展**：现有 17 个技能、15 类任务，并会持续增加；可用于上手体验、具身智能研究和落地验证。
+6. **多种任务，持续扩展**：现有 18 个技能、15 类任务，并会持续增加；可用于上手体验、具身智能研究和落地验证。
 
 <p align="center">
   <img src="assets/architecture.zh.png" alt="RobotSkills 架构图：上层是 Agent 框架与模型，中间是 Unitree RobotSkills 技能库，下层是 R1-D、R1-7a 与 G1-D 机器人" width="100%">
