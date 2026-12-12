@@ -8,13 +8,11 @@
     <a href="README.md">English</a> | <a>中文</a>
   </p>
   <p align="center">
-    <a href="https://hengguo-boop.github.io/unitree_robotskills.github.io/" target="_blank"><b>🌐 项目主页</b></a>
-  </p>
-  <p align="center">
-    <img src="https://img.shields.io/badge/License-Apache--2.0-blue.svg" alt="License">
-    <img src="https://img.shields.io/badge/Robots-R1--D%20%7C%20R1--7a%20%7C%20G1--D%20%7C%20...-black" alt="Robots">
-    <img src="https://img.shields.io/badge/Models-DeepSeek%20%7C%20Qwen%20%7C%20Claude%20%7C%20GPT%20%7C%20...-6A5ACD" alt="Models">
-    <img src="https://img.shields.io/badge/Skills-17-2E8B57" alt="Skills">
+    <a href="https://hengguo-boop.github.io/unitree_robotskills.github.io/" target="_blank"><img src="https://img.shields.io/badge/Project_Page-B31B1B" alt="Project Page"></a>
+    <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache--2.0-blue.svg" alt="License"></a>
+    <a href="#demo"><img src="https://img.shields.io/badge/Robots-R1--D%20%7C%20R1--7a%20%7C%20G1--D%20%7C%20...-black" alt="Robots"></a>
+    <a href="#skills"><img src="https://img.shields.io/badge/Models-DeepSeek%20%7C%20Qwen%20%7C%20Claude%20%7C%20GPT%20%7C%20...-6A5ACD" alt="Models"></a>
+    <a href="skills/"><img src="https://img.shields.io/badge/Skills-17-2E8B57" alt="Skills"></a>
   </p>
 </div>
 
