@@ -1,0 +1,19 @@
+{
+ "_doc": "Base frame of R1-D (x fwd, y left, z up, metres). table_z = table top. Sim uses every field; on the real robot only table_z / table_x_min / *_min_above_table are enforced (scene collision floor), the rest are layout hints for the operator and the prompts.",
+ "lift_m": 0.65,
+ "table_z": 0.595,
+ "table_x_min": 0.2,
+ "tcp_min_above_table": 0.015,
+ "link_min_above_table": 0.05,
+ "cloth": {
+  "x_min": 0.34,
+  "x_max": 0.84,
+  "y_half": 0.35,
+  "thickness": 0.006
+ },
+ "_cloth_note": "Route B, a flat adult T-shirt folded from scratch: body about 50 x 70 cm, long axis along y, collar at y -0.35, hem at y +0.35, near edge at x 0.34, on an anti-slip mat. The near sleeve is laid along the body edge by the operator; the far sleeve is beyond reach. Sim only: the toy world in src/robot/simworld.py starts from this rectangle, which is the body outline without sleeves.",
+ "_layout_note": "Base frame z: floor = -0.155 (wheel/caster mesh bottoms, URDF). table_z = 0.75 m table - 0.155 = 0.595. Lift 0.65 for route B (2026-12-09): the lateral tugs of a T-shirt pass the planner with good posture at 0.65 (shoulder-yaw gravity torque 2.15-2.46 Nm) and are over the 2.5 Nm line at 0.60 (3.0-3.6 Nm). Forward reach is shorter at 0.65 than at 0.60, so route A (a garment that fits 28 x 44 cm) stays at 0.60.",
+ "floor_z": -0.155,
+ "table_height_from_floor": 0.75,
+ "_table_edge_note": "2026-11-16: chassis front (x=0.227) flush with the table edge; table_x_min 0.20 leaves margin for an overhanging top"
+}

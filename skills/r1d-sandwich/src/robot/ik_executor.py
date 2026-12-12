@@ -97,10 +97,9 @@ FF_LIMIT[5] = FF_LIMIT[6] = 1.5
 # watchdog
 ARM_TRACK_TOL = 0.15
 WAIST_TRACK_TOL = math.radians(4.0)    # kp 150: 4° is ~10 Nm of 60; 2.5° tripped on a fast sideways move
-# Motor winding temperature (°C, temperature[0]). Holding the forearms level at kp 200 heated the
-# elbows to 85/71 °C over an afternoon of tests (2026-11-13); r1_d refuses at 85.
-TEMP_START_MAX = 70
-TEMP_TRIP = 80
+# Motor winding temperature (°C, temperature[0]) is reported only (see /state): the operator asked that
+# R1-D motor temperature never gate or stop a motion; the motors' own fault bits still trip the watchdog.
+HOT_REPORT_C = 70                   # reporting threshold for /state hot_motors; not a motion limit
 FEEDBACK_MAX_AGE = 0.04
 CYCLE_MAX_GAP = 0.04
 FRESH_WAIT_S = 0.3                  # max wait for a fresh sample after planning
@@ -577,14 +576,13 @@ class Report:
 
 class Executor:
     def __init__(self, builder=None, release_on_trip=False, gain_scale=1.0, peak_rate=PEAK_RATE,
-                 temp_guard=True, drive_lift=False):
+                 drive_lift=False):
         if not 0.0 < gain_scale <= 1.0:
             raise ValueError(f"gain_scale must be in (0, 1], got {gain_scale}")
         if not 0.0 < peak_rate <= PEAK_RATE_MAX:
             raise ValueError(f"peak_rate must be in (0, {PEAK_RATE_MAX}] rad/s, got {peak_rate}")
         self._peak_rate = float(peak_rate)
         self.drive_lift = bool(drive_lift)  # True: follow the plan's lift column on rt/cmd_vel
-        self.temp_guard = bool(temp_guard)   # False: skip the 70/80 °C checks (motor fault bits still trip)
         self.b = builder or FrameBuilder()
         self.release_on_trip = bool(release_on_trip)
         self._gain_scale = float(gain_scale)
@@ -615,7 +613,7 @@ class Executor:
         h.update(repr((self.gain_scale, bool(allow_skip), self.release_on_trip,
                        str(self.b.urdf), self.b.urdf_sha, self.b.friction_share,
                        HZ, self.peak_rate, MAX_SEGMENT_STEP, tuple(FF_LIMIT), tuple(ARM_KP), ARM_KD,
-                       WAIST_KP, WAIST_KD, self.temp_guard, self.drive_lift, LIFT_RATE, LIFT_KP,
+                       WAIST_KP, WAIST_KD, self.drive_lift, LIFT_RATE, LIFT_KP,
                        LIFT_TRACK_TOL)).encode())
         return h.hexdigest()
 
@@ -629,8 +627,6 @@ class Executor:
             raise WatchdogTrip(f"mode_machine changed {mode0} -> {state.mode_machine}")
         ms = state.motor_state
         for i in ARM_MOTORS + (WAIST_MOTOR,) + GRIPPER_MOTORS + HEAD_MOTORS:
-            if self.temp_guard and ms[i].temperature[0] >= TEMP_TRIP:
-                raise WatchdogTrip(f"motor {i} temperature {ms[i].temperature[0]} °C >= {TEMP_TRIP} °C")
             s = ms[i].motorstate
             if s & ~MOTOR_LINK_LOST:
                 raise WatchdogTrip(f"motor {i} fault bits 0x{s:x}")
@@ -750,13 +746,6 @@ class Executor:
         state, age = io.read()
         if age > FEEDBACK_MAX_AGE:
             rep.trip = f"start refused: feedback age {age * 1e3:.1f} ms > {FEEDBACK_MAX_AGE * 1e3:.0f} ms"
-            return rep, None
-        hot = [(i, state.motor_state[i].temperature[0])
-               for i in ARM_MOTORS + (WAIST_MOTOR,) + GRIPPER_MOTORS + HEAD_MOTORS
-               if state.motor_state[i].temperature[0] >= TEMP_START_MAX]
-        if hot and self.temp_guard:
-            rep.trip = (f"start refused: motors too hot {hot} (>= {TEMP_START_MAX} °C); "
-                        "put the robot in damping (L2+B) and let it cool")
             return rep, None
         rep.height_raw = getattr(io, "height_raw", None)
         start = io.measured_q16()
