@@ -14,4 +14,4 @@ Physical operation requires the site controller and calibrated robot interfaces.
 
 Recorded task demonstration.
 
-[![Put laundry in the hamper](assets/preview.webp)](../../assets/demo_put_laundry_in_hamper_r1d.mp4)
+[![Put laundry in the hamper](assets/preview.webp)](https://www.youtube.com/watch?v=-fgTYV2K5ZQ)

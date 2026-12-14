@@ -14,4 +14,4 @@ Physical operation requires the site controller and calibrated robot interfaces.
 
 Recorded task demonstration.
 
-[![Put an empty bottle in the bin](assets/preview.webp)](../../assets/demo_put_empty_bottle_in_bin_r1d.mp4)
+[![Put an empty bottle in the bin](assets/preview.webp)](https://www.youtube.com/watch?v=-fgTYV2K5ZQ)

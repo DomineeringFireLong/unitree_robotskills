@@ -14,4 +14,4 @@
 
 任务演示录像。
 
-[![打开窗帘](assets/preview.webp)](../../assets/demo_open_curtain_r1d.mp4)
+[![打开窗帘](assets/preview.webp)](https://www.bilibili.com/video/BV1MRCtzHEDW/)

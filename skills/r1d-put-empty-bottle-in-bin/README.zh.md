@@ -14,4 +14,4 @@
 
 任务演示录像。
 
-[![空瓶入桶](assets/preview.webp)](../../assets/demo_put_empty_bottle_in_bin_r1d.mp4)
+[![空瓶入桶](assets/preview.webp)](https://www.bilibili.com/video/BV1MRCtzHEDW/)

@@ -14,4 +14,4 @@
 
 任务演示录像。
 
-[![鞋子上架](assets/preview.webp)](../../assets/demo_put_shoes_on_rack_r1d.mp4)
+[![鞋子上架](assets/preview.webp)](https://www.bilibili.com/video/BV1MRCtzHEDW/)

@@ -14,4 +14,4 @@ Physical operation requires the site controller and calibrated robot interfaces.
 
 Recorded task demonstration.
 
-[![Put shoes on the rack](assets/preview.webp)](../../assets/demo_put_shoes_on_rack_r1d.mp4)
+[![Put shoes on the rack](assets/preview.webp)](https://www.youtube.com/watch?v=-fgTYV2K5ZQ)

@@ -14,4 +14,4 @@ Physical operation requires the site controller and calibrated robot interfaces.
 
 Recorded task demonstration.
 
-[![Tidy the quilt](assets/preview.webp)](../../assets/demo_tidy_quilt_r1d.mp4)
+[![Tidy the quilt](assets/preview.webp)](https://www.youtube.com/watch?v=-fgTYV2K5ZQ)

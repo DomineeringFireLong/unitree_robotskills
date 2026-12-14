@@ -14,4 +14,4 @@ Physical operation requires the site controller and calibrated robot interfaces.
 
 Recorded task demonstration.
 
-[![Straighten the pillow](assets/preview.webp)](../../assets/demo_straighten_pillow_r1d.mp4)
+[![Straighten the pillow](assets/preview.webp)](https://www.youtube.com/watch?v=-fgTYV2K5ZQ)

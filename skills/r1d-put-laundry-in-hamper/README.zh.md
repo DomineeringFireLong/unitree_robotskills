@@ -14,4 +14,4 @@
 
 任务演示录像。
 
-[![衣服入篓](assets/preview.webp)](../../assets/demo_put_laundry_in_hamper_r1d.mp4)
+[![衣服入篓](assets/preview.webp)](https://www.bilibili.com/video/BV1MRCtzHEDW/)

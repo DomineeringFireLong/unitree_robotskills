@@ -14,4 +14,4 @@
 
 任务演示录像。
 
-[![摆正枕头](assets/preview.webp)](../../assets/demo_straighten_pillow_r1d.mp4)
+[![摆正枕头](assets/preview.webp)](https://www.bilibili.com/video/BV1MRCtzHEDW/)

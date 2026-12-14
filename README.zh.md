@@ -35,94 +35,104 @@
 
 ## 2. 视频演示
 
+<p align="center">
+  <a href="https://www.bilibili.com/video/BV1MRCtzHEDW/" target="_blank">
+    <img src="assets/demo_cover.zh.webp" alt="Unitree RobotSkills 全面开源 持续更新" width="100%">
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://www.bilibili.com/video/BV1MRCtzHEDW/" target="_blank"><b>▶ 在哔哩哔哩观看完整演示</b></a>
+</p>
+
 <table>
   <tr>
     <td align="center" colspan="2" width="33%">
-      <a href="assets/demo_navigation.zh.mp4"><img src="assets/preview_navigation.zh.webp" alt="R1-D 自主导航" width="100%"></a>
+      <img src="assets/preview_navigation.zh.webp" alt="R1-D 自主导航" width="100%">
       <p><b>自主导航</b><br>R1-D（GPT6-Astra）</p>
     </td>
     <td align="center" colspan="2" width="33%">
-      <a href="assets/demo_draw_r1d.mp4"><img src="assets/preview_draw_r1d.webp" alt="R1-D 绘画" width="100%"></a>
+      <img src="assets/preview_draw_r1d.webp" alt="R1-D 绘画" width="100%">
       <p><b>绘画</b><br>R1-D（Fable5.2）</p>
     </td>
     <td align="center" colspan="2" width="33%">
-      <a href="assets/demo_gomuku_r1d.mp4"><img src="assets/preview_gomoku_r1d.webp" alt="R1-D 五子棋" width="100%"></a>
+      <img src="assets/preview_gomoku_r1d.webp" alt="R1-D 五子棋" width="100%">
       <p><b>五子棋</b><br>R1-D（Fable5.2）</p>
     </td>
   </tr>
   <tr>
     <td align="center" colspan="2" width="33%">
-      <a href="assets/demo_chess_r1d.mp4"><img src="assets/preview_chess_r1d.webp" alt="R1-D 中国象棋" width="100%"></a>
+      <img src="assets/preview_chess_r1d.webp" alt="R1-D 中国象棋" width="100%">
       <p><b>中国象棋</b><br>R1-D（Fable5.2）</p>
     </td>
     <td align="center" colspan="2" width="33%">
-      <a href="assets/demo_sandwich_r1d.mp4"><img src="assets/preview_sandwich_r1d.webp" alt="R1-D 三明治制作" width="100%"></a>
+      <img src="assets/preview_sandwich_r1d.webp" alt="R1-D 三明治制作" width="100%">
       <p><b>三明治制作</b><br>R1-D（Fable5.2）</p>
     </td>
     <td align="center" colspan="2" width="33%">
-      <a href="assets/demo_open_curtain_r1d.mp4"><img src="assets/preview_open_curtain_r1d.webp" alt="打开窗帘" width="100%"></a>
+      <img src="assets/preview_open_curtain_r1d.webp" alt="打开窗帘" width="100%">
       <p><b>打开窗帘</b><br>R1-D (Fable5.2)</p>
     </td>
   </tr>
   <tr>
     <td align="center" colspan="2" width="33%">
-      <a href="assets/demo_put_empty_bottle_in_bin_r1d.mp4"><img src="assets/preview_put_empty_bottle_in_bin_r1d.webp" alt="空瓶入桶" width="100%"></a>
+      <img src="assets/preview_put_empty_bottle_in_bin_r1d.webp" alt="空瓶入桶" width="100%">
       <p><b>空瓶入桶</b><br>R1-D (Fable5.2)</p>
     </td>
     <td align="center" colspan="2" width="33%">
-      <a href="assets/demo_put_laundry_in_hamper_r1d.mp4"><img src="assets/preview_put_laundry_in_hamper_r1d.webp" alt="衣服入篓" width="100%"></a>
+      <img src="assets/preview_put_laundry_in_hamper_r1d.webp" alt="衣服入篓" width="100%">
       <p><b>衣服入篓</b><br>R1-D (Fable5.2)</p>
     </td>
     <td align="center" colspan="2" width="33%">
-      <a href="assets/demo_put_shoes_on_rack_r1d.mp4"><img src="assets/preview_put_shoes_on_rack_r1d.webp" alt="鞋子上架" width="100%"></a>
+      <img src="assets/preview_put_shoes_on_rack_r1d.webp" alt="鞋子上架" width="100%">
       <p><b>鞋子上架</b><br>R1-D (Fable5.2)</p>
     </td>
   </tr>
   <tr>
     <td align="center" colspan="2" width="33%">
-      <a href="assets/demo_straighten_pillow_r1d.mp4"><img src="assets/preview_straighten_pillow_r1d.webp" alt="摆正枕头" width="100%"></a>
+      <img src="assets/preview_straighten_pillow_r1d.webp" alt="摆正枕头" width="100%">
       <p><b>摆正枕头</b><br>R1-D (Fable5.2)</p>
     </td>
     <td align="center" colspan="2" width="33%">
-      <a href="assets/demo_tidy_quilt_r1d.mp4"><img src="assets/preview_tidy_quilt_r1d.webp" alt="整理被子" width="100%"></a>
+      <img src="assets/preview_tidy_quilt_r1d.webp" alt="整理被子" width="100%">
       <p><b>整理被子</b><br>R1-D (Fable5.2)</p>
     </td>
     <td align="center" colspan="2" width="33%">
-      <a href="assets/demo_microwave_bread.zh.mp4"><img src="assets/preview_microwave_bread.zh.webp" alt="R1-D 微波炉加热面包" width="100%"></a>
+      <img src="assets/preview_microwave_bread.zh.webp" alt="R1-D 微波炉加热面包" width="100%">
       <p><b>微波炉加热面包</b><br>R1-D（Fable5.2）</p>
     </td>
   </tr>
   <tr>
     <td align="center" colspan="2" width="33%">
-      <a href="assets/demo_fold_cloth_r1d.mp4"><img src="assets/preview_fold_cloth_r1d.webp" alt="R1-D 叠衣" width="100%"></a>
+      <img src="assets/preview_fold_cloth_r1d.webp" alt="R1-D 叠衣" width="100%">
       <p><b>叠衣</b><br>R1-D（Fable5.2）</p>
     </td>
     <td align="center" colspan="2" width="33%">
-      <a href="assets/demo_marker_sort.zh.mp4"><img src="assets/preview_marker_sort.zh.webp" alt="R1-7a 马克笔整理" width="100%"></a>
+      <img src="assets/preview_marker_sort.zh.webp" alt="R1-7a 马克笔整理" width="100%">
       <p><b>马克笔整理</b><br>R1-7a（Fable5.2）</p>
     </td>
     <td align="center" colspan="2" width="33%">
-      <a href="assets/demo_bathroom_tidy.zh.mp4"><img src="assets/preview_bathroom_tidy.zh.webp" alt="R1-7a 洗漱台整理" width="100%"></a>
+      <img src="assets/preview_bathroom_tidy.zh.webp" alt="R1-7a 洗漱台整理" width="100%">
       <p><b>洗漱台整理</b><br>R1-7a（Fable5.2）</p>
     </td>
   </tr>
   <tr>
     <td align="center" colspan="2" width="33%">
-      <a href="assets/demo_draw.mp4"><img src="assets/preview_draw.webp" alt="G1-D 绘画" width="100%"></a>
+      <img src="assets/preview_draw.webp" alt="G1-D 绘画" width="100%">
       <p><b>绘画</b><br>G1-D（GPT6-Astra）</p>
     </td>
     <td align="center" colspan="2" width="33%">
-      <a href="assets/demo_gomoku.mp4"><img src="assets/preview_gomoku.webp" alt="G1-D 五子棋" width="100%"></a>
+      <img src="assets/preview_gomoku.webp" alt="G1-D 五子棋" width="100%">
       <p><b>五子棋</b><br>G1-D（GPT6-Astra）</p>
     </td>
     <td align="center" colspan="2" width="33%">
-      <a href="assets/demo_chess.mp4"><img src="assets/preview_chess.webp" alt="G1-D 中国象棋" width="100%"></a>
+      <img src="assets/preview_chess.webp" alt="G1-D 中国象棋" width="100%">
       <p><b>中国象棋</b><br>G1-D（GPT6-Astra）</p>
     </td>
   </tr>
   <tr>
     <td align="center" colspan="2" width="33%">
-      <a href="assets/demo_fold_cloth_g1d.mp4"><img src="assets/preview_fold_cloth_g1d.webp" alt="G1-D 叠衣" width="100%"></a>
+      <img src="assets/preview_fold_cloth_g1d.webp" alt="G1-D 叠衣" width="100%">
       <p><b>叠衣</b><br>G1-D（Gemini4-Neon）</p>
     </td>
     <td align="center" colspan="2" width="33%">
@@ -131,7 +141,7 @@
   </tr>
 </table>
 
-点击预览图查看完整视频。演示视频有加速，并剪去了部分模型思考和网络请求的等待时间。
+完整视频包含以上全部任务演示。演示视频有加速，并剪去了部分模型思考和网络请求的等待时间。
 
 <a id="skills"></a>
 
@@ -160,15 +170,13 @@
   <tr><td colspan="4" align="center">持续更新中…</td></tr>
 </table>
 
-六项 R1-D 家务技能的端到端真机验证尚未完成。
-
 ## 4. 快速上手
 
-1. **获取技能**：克隆完整仓库，或者通过稀疏检出下载你需要的技能。
+1. **获取技能**：克隆仓库，或者通过稀疏检出下载你需要的技能。
 
    ```bash
-   # 克隆完整仓库
-   git clone https://github.com/unitreerobotics/unitree_robotskills.git
+   # 克隆仓库
+   git clone --depth 1 https://github.com/unitreerobotics/unitree_robotskills.git
 
    # 或者：通过稀疏检出只下载一个技能
    git clone --depth 1 --filter=blob:none --sparse https://github.com/unitreerobotics/unitree_robotskills.git
@@ -184,7 +192,7 @@
 ```text
 unitree_robotskills/
 ├── README.md / README.zh.md / LICENSE
-├── assets/                   # 演示视频、预览图与架构图
+├── assets/                   # 演示封面、预览图与架构图
 ├── docs/
 │   └── skill-conventions.md  # 技能规范与约定
 └── skills/

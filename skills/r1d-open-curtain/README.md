@@ -14,4 +14,4 @@ Physical operation requires the site controller and calibrated robot interfaces.
 
 Recorded task demonstration.
 
-[![Open the curtain](assets/preview.webp)](../../assets/demo_open_curtain_r1d.mp4)
+[![Open the curtain](assets/preview.webp)](https://www.youtube.com/watch?v=-fgTYV2K5ZQ)

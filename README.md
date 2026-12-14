@@ -35,94 +35,104 @@
 
 ## 2. Video Demo
 
+<p align="center">
+  <a href="https://www.youtube.com/watch?v=-fgTYV2K5ZQ" target="_blank">
+    <img src="assets/demo_cover.webp" alt="Unitree RobotSkills: Fully Open-Sourced, Continuously Updated" width="100%">
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://www.youtube.com/watch?v=-fgTYV2K5ZQ" target="_blank"><b>▶ Watch the full demo on YouTube</b></a>
+</p>
+
 <table>
   <tr>
     <td align="center" colspan="2" width="33%">
-      <a href="assets/demo_navigation.mp4"><img src="assets/preview_navigation.webp" alt="Navigation on R1-D" width="100%"></a>
+      <img src="assets/preview_navigation.webp" alt="Navigation on R1-D" width="100%">
       <p><b>Navigation</b><br>R1-D (GPT6-Astra)</p>
     </td>
     <td align="center" colspan="2" width="33%">
-      <a href="assets/demo_draw_r1d.mp4"><img src="assets/preview_draw_r1d.webp" alt="Painting on R1-D" width="100%"></a>
+      <img src="assets/preview_draw_r1d.webp" alt="Painting on R1-D" width="100%">
       <p><b>Painting</b><br>R1-D (Fable5.2)</p>
     </td>
     <td align="center" colspan="2" width="33%">
-      <a href="assets/demo_gomuku_r1d.mp4"><img src="assets/preview_gomoku_r1d.webp" alt="Gomoku on R1-D" width="100%"></a>
+      <img src="assets/preview_gomoku_r1d.webp" alt="Gomoku on R1-D" width="100%">
       <p><b>Gomoku</b><br>R1-D (Fable5.2)</p>
     </td>
   </tr>
   <tr>
     <td align="center" colspan="2" width="33%">
-      <a href="assets/demo_chess_r1d.mp4"><img src="assets/preview_chess_r1d.webp" alt="Chinese chess on R1-D" width="100%"></a>
+      <img src="assets/preview_chess_r1d.webp" alt="Chinese chess on R1-D" width="100%">
       <p><b>Chinese chess</b><br>R1-D (Fable5.2)</p>
     </td>
     <td align="center" colspan="2" width="33%">
-      <a href="assets/demo_sandwich_r1d.mp4"><img src="assets/preview_sandwich_r1d.webp" alt="Sandwich making on R1-D" width="100%"></a>
+      <img src="assets/preview_sandwich_r1d.webp" alt="Sandwich making on R1-D" width="100%">
       <p><b>Sandwich making</b><br>R1-D (Fable5.2)</p>
     </td>
     <td align="center" colspan="2" width="33%">
-      <a href="assets/demo_open_curtain_r1d.mp4"><img src="assets/preview_open_curtain_r1d.webp" alt="Open the curtain" width="100%"></a>
+      <img src="assets/preview_open_curtain_r1d.webp" alt="Open the curtain" width="100%">
       <p><b>Open the curtain</b><br>R1-D (Fable5.2)</p>
     </td>
   </tr>
   <tr>
     <td align="center" colspan="2" width="33%">
-      <a href="assets/demo_put_empty_bottle_in_bin_r1d.mp4"><img src="assets/preview_put_empty_bottle_in_bin_r1d.webp" alt="Put an empty bottle in the bin" width="100%"></a>
+      <img src="assets/preview_put_empty_bottle_in_bin_r1d.webp" alt="Put an empty bottle in the bin" width="100%">
       <p><b>Put an empty bottle in the bin</b><br>R1-D (Fable5.2)</p>
     </td>
     <td align="center" colspan="2" width="33%">
-      <a href="assets/demo_put_laundry_in_hamper_r1d.mp4"><img src="assets/preview_put_laundry_in_hamper_r1d.webp" alt="Put laundry in the hamper" width="100%"></a>
+      <img src="assets/preview_put_laundry_in_hamper_r1d.webp" alt="Put laundry in the hamper" width="100%">
       <p><b>Put laundry in the hamper</b><br>R1-D (Fable5.2)</p>
     </td>
     <td align="center" colspan="2" width="33%">
-      <a href="assets/demo_put_shoes_on_rack_r1d.mp4"><img src="assets/preview_put_shoes_on_rack_r1d.webp" alt="Put shoes on the rack" width="100%"></a>
+      <img src="assets/preview_put_shoes_on_rack_r1d.webp" alt="Put shoes on the rack" width="100%">
       <p><b>Put shoes on the rack</b><br>R1-D (Fable5.2)</p>
     </td>
   </tr>
   <tr>
     <td align="center" colspan="2" width="33%">
-      <a href="assets/demo_straighten_pillow_r1d.mp4"><img src="assets/preview_straighten_pillow_r1d.webp" alt="Straighten the pillow" width="100%"></a>
+      <img src="assets/preview_straighten_pillow_r1d.webp" alt="Straighten the pillow" width="100%">
       <p><b>Straighten the pillow</b><br>R1-D (Fable5.2)</p>
     </td>
     <td align="center" colspan="2" width="33%">
-      <a href="assets/demo_tidy_quilt_r1d.mp4"><img src="assets/preview_tidy_quilt_r1d.webp" alt="Tidy the quilt" width="100%"></a>
+      <img src="assets/preview_tidy_quilt_r1d.webp" alt="Tidy the quilt" width="100%">
       <p><b>Tidy the quilt</b><br>R1-D (Fable5.2)</p>
     </td>
     <td align="center" colspan="2" width="33%">
-      <a href="assets/demo_microwave_bread.mp4"><img src="assets/preview_microwave_bread.webp" alt="Microwave bread heating on R1-D" width="100%"></a>
+      <img src="assets/preview_microwave_bread.webp" alt="Microwave bread heating on R1-D" width="100%">
       <p><b>Microwave bread heating</b><br>R1-D (Fable5.2)</p>
     </td>
   </tr>
   <tr>
     <td align="center" colspan="2" width="33%">
-      <a href="assets/demo_fold_cloth_r1d.mp4"><img src="assets/preview_fold_cloth_r1d.webp" alt="Shirt folding on R1-D" width="100%"></a>
+      <img src="assets/preview_fold_cloth_r1d.webp" alt="Shirt folding on R1-D" width="100%">
       <p><b>Shirt folding</b><br>R1-D (Fable5.2)</p>
     </td>
     <td align="center" colspan="2" width="33%">
-      <a href="assets/demo_marker_sort.mp4"><img src="assets/preview_marker_sort.webp" alt="Marker sorting on R1-7a" width="100%"></a>
+      <img src="assets/preview_marker_sort.webp" alt="Marker sorting on R1-7a" width="100%">
       <p><b>Marker sorting</b><br>R1-7a (Fable5.2)</p>
     </td>
     <td align="center" colspan="2" width="33%">
-      <a href="assets/demo_bathroom_tidy.mp4"><img src="assets/preview_bathroom_tidy.webp" alt="Bathroom counter tidy on R1-7a" width="100%"></a>
+      <img src="assets/preview_bathroom_tidy.webp" alt="Bathroom counter tidy on R1-7a" width="100%">
       <p><b>Bathroom counter tidy</b><br>R1-7a (Fable5.2)</p>
     </td>
   </tr>
   <tr>
     <td align="center" colspan="2" width="33%">
-      <a href="assets/demo_draw.mp4"><img src="assets/preview_draw.webp" alt="Painting on G1-D" width="100%"></a>
+      <img src="assets/preview_draw.webp" alt="Painting on G1-D" width="100%">
       <p><b>Painting</b><br>G1-D (GPT6-Astra)</p>
     </td>
     <td align="center" colspan="2" width="33%">
-      <a href="assets/demo_gomoku.mp4"><img src="assets/preview_gomoku.webp" alt="Gomoku on G1-D" width="100%"></a>
+      <img src="assets/preview_gomoku.webp" alt="Gomoku on G1-D" width="100%">
       <p><b>Gomoku</b><br>G1-D (GPT6-Astra)</p>
     </td>
     <td align="center" colspan="2" width="33%">
-      <a href="assets/demo_chess.mp4"><img src="assets/preview_chess.webp" alt="Chinese chess on G1-D" width="100%"></a>
+      <img src="assets/preview_chess.webp" alt="Chinese chess on G1-D" width="100%">
       <p><b>Chinese chess</b><br>G1-D (GPT6-Astra)</p>
     </td>
   </tr>
   <tr>
     <td align="center" colspan="2" width="33%">
-      <a href="assets/demo_fold_cloth_g1d.mp4"><img src="assets/preview_fold_cloth_g1d.webp" alt="Shirt folding on G1-D" width="100%"></a>
+      <img src="assets/preview_fold_cloth_g1d.webp" alt="Shirt folding on G1-D" width="100%">
       <p><b>Shirt folding</b><br>G1-D (Gemini4-Neon)</p>
     </td>
     <td align="center" colspan="2" width="33%">
@@ -131,7 +141,7 @@
   </tr>
 </table>
 
-Click a preview to watch the full video. The demos are sped up, and part of the waiting time for model reasoning and network requests has been trimmed.
+The full video includes all task demos. Demos are sped up, and part of the waiting time for model reasoning and network requests has been trimmed.
 
 <a id="skills"></a>
 
@@ -160,15 +170,13 @@ Click a preview to watch the full video. The demos are sped up, and part of the 
   <tr><td colspan="4" align="center">More coming soon…</td></tr>
 </table>
 
-End-to-end hardware validation of the six R1-D household skills is pending.
-
 ## 4. Quick Start
 
-1. **Get the skill**: clone the whole repository, or download the skill you need with a sparse checkout.
+1. **Get the skill**: clone the repository, or download the skill you need with a sparse checkout.
 
    ```bash
-   # Clone the whole repository
-   git clone https://github.com/unitreerobotics/unitree_robotskills.git
+   # Clone the repository
+   git clone --depth 1 https://github.com/unitreerobotics/unitree_robotskills.git
 
    # Or: download a single skill with a sparse checkout
    git clone --depth 1 --filter=blob:none --sparse https://github.com/unitreerobotics/unitree_robotskills.git
@@ -184,7 +192,7 @@ End-to-end hardware validation of the six R1-D household skills is pending.
 ```text
 unitree_robotskills/
 ├── README.md / README.zh.md / LICENSE
-├── assets/                   # demo videos, previews and architecture diagrams
+├── assets/                   # demo covers, previews and architecture diagrams
 ├── docs/
 │   └── skill-conventions.md  # skill requirements and conventions
 └── skills/

@@ -14,4 +14,4 @@
 
 任务演示录像。
 
-[![整理被子](assets/preview.webp)](../../assets/demo_tidy_quilt_r1d.mp4)
+[![整理被子](assets/preview.webp)](https://www.bilibili.com/video/BV1MRCtzHEDW/)
