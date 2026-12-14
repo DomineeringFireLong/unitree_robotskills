@@ -1,0 +1,574 @@
+{
+  "note": "Sleeve-first T-shirt fold, the operator's procedure from 2026-12-10: LEFT sleeve folded inward -> RIGHT sleeve folded inward -> the whole garment folded in half (near half over the far half). One hand does one sleeve at a time; the two hands only work together for the final half fold. Replaces the video route in fold_tshirt_video.json for this run.",
+  "basis": "cloth layout from cloth_default of fold_tshirt_video.json (measured 2026-12-10, head-camera projection onto z=0.601, about +-2 cm). Re-measure from the wrist cameras after staging whenever the operator re-lays the shirt.",
+  "lift_hint": 0.588,
+  "waist_hint": -0.065,
+  "table_z": 0.595,
+  "cloth_measured": true,
+  "cloth_default": {
+    "x_near": 0.26,
+    "x_far": 0.56,
+    "x_sleeve_line": 0.38,
+    "y_left": 0.32,
+    "y_right": -0.24,
+    "thickness_m": 0.006
+  },
+  "grasp": {
+    "tcp_z": 0.638,
+    "pitch_deg": 35,
+    "yaw_deg": 25,
+    "empty_opening": {
+      "left": 0.02,
+      "right": 0.023
+    },
+    "min_grasp_delta": 0.008,
+    "open_before_grasp": "open the hand to 1.0 before every documented pinch"
+  },
+  "grasp_measured_2026-12-11": {
+    "note": "The sleeve tips are the outermost lateral protrusions of the garment, about |y| 0.19 at x 0.41 -- NOT the side lines at |y| 0.12-0.13, which are mid-body (a pinch there closes on air or drags the garment sideways). Verified visually: the cloth edge must sit between the finger pads in the wrist camera before closing, as in the operator's reference photos.",
+    "left_tip": [0.41, 0.195, 0.628],
+    "right_tip": [0.41, -0.195, 0.628],
+    "right_tip_result": "opening 0.065 holding=True (2026-12-11), swept to y -0.04 without slipping",
+    "approach": "hover at the tip + 4 cm z, open to 1.0, descend to z 0.628, grasp; a single-layer edge catch reads about 0.026, a good multi-layer catch 0.033-0.065"
+  },
+  "cuff_grasp_verified_2026-12-11": {
+    "note": "Supersedes grasp_measured_2026-12-11 and the pinch positions in steps, which target the underarm flap near x 0.40. Grasp point = free CUFF corner, confirmed by the operator; both sleeves folded flat. Positions hold for that layout only: re-align from the wrist image. Recipe: assets/prior/g1d_fold_clothes_prior.md section 9.",
+    "right": {"grasp": [0.339, -0.285, 0.626], "mid": [0.342, -0.20, 0.675], "release": [0.345, -0.13, 0.645], "rpy_deg": [0, 42, 25], "opening": 0.033},
+    "left": {"grasp": [0.331, 0.177, 0.613], "mid": [0.340, 0.10, 0.675], "release": [0.345, 0.04, 0.645], "rpy_deg": [0, 35, -25], "opening": 0.031},
+    "min_opening_to_fold": 0.030,
+    "min_opening_during_fold": 0.027
+  },
+  "limits_learned": {
+    "single_arm_hover": "a one-hand fold needs a hover waypoint at z 0.66 before the pinch, or the planner reports a branch flip on the way from home",
+    "sweep_rule": "lift while sweeping inward, about 8 cm per step; inward alone or vertical-only from a splayed grip is refused",
+    "min_hand_separation_m": 0.12,
+    "descend_split": "a straight descend at x >= 0.46 is refused with a branch flip; step down 0.700 -> 0.654 -> 0.638",
+    "no_cross_body": "the right hand cannot work left of y ~ -0.02 at table height, so the right sleeve is folded to the centre line, not past it"
+  },
+  "steps": [
+    {
+      "id": "S0_baseline_home",
+      "kind": "home",
+      "sides": "both",
+      "then": [
+        {
+          "kind": "grip",
+          "side": "left",
+          "action": "close"
+        },
+        {
+          "kind": "grip",
+          "side": "right",
+          "action": "close"
+        },
+        {
+          "kind": "grip",
+          "side": "left",
+          "action": "open"
+        },
+        {
+          "kind": "grip",
+          "side": "right",
+          "action": "open"
+        }
+      ],
+      "note": "Home both, close both grippers with nothing in them and record the opening as the empty baseline, then open. Re-measured because the old baseline may have drifted.",
+      "accept": {
+        "records": "empty_opening"
+      }
+    },
+    {
+      "id": "L1_hover",
+      "kind": "single",
+      "side": "left",
+      "speed": 0.05,
+      "linear": false,
+      "pos": [
+        0.4,
+        0.22,
+        0.66
+      ],
+      "rpy_deg": [
+        0,
+        35,
+        -25
+      ],
+      "note": "Left hand hovers above the LEFT sleeve edge. Measured on the real robot: a pinch at y +0.30 closed on air (opening 0.020 = empty baseline), the cloth edge is about y +0.20 at x 0.40."
+    },
+    {
+      "id": "L2_pinch_left_sleeve",
+      "kind": "single",
+      "side": "left",
+      "speed": 0.05,
+      "linear": false,
+      "pos": [
+        0.4,
+        0.22,
+        0.638
+      ],
+      "rpy_deg": [
+        0,
+        35,
+        -25
+      ],
+      "then": [
+        {
+          "kind": "grip",
+          "side": "left",
+          "action": "open"
+        },
+        {
+          "kind": "grip",
+          "side": "left",
+          "action": "grasp"
+        }
+      ],
+      "note": "Open the left gripper to 1.0, then pinch the left sleeve end. This is the operator's step 1: 左袖内折.",
+      "accept": {
+        "opening_min": {
+          "left": 0.028
+        }
+      }
+    },
+    {
+      "id": "L3a_sweep_left_1",
+      "kind": "single",
+      "side": "left",
+      "speed": 0.05,
+      "linear": true,
+      "pos": [
+        0.4,
+        0.15,
+        0.648
+      ],
+      "rpy_deg": [
+        0,
+        35,
+        -25
+      ],
+      "note": "Sweep the left sleeve inward and up together, 8 cm per step."
+    },
+    {
+      "id": "L3b_sweep_left_2",
+      "kind": "single",
+      "side": "left",
+      "speed": 0.05,
+      "linear": true,
+      "pos": [
+        0.4,
+        0.08,
+        0.656
+      ],
+      "rpy_deg": [
+        0,
+        35,
+        -25
+      ],
+      "then": [
+        {
+          "kind": "grip",
+          "side": "left",
+          "action": "open"
+        },
+        {
+          "kind": "single",
+          "side": "left",
+          "speed": 0.05,
+          "linear": false,
+          "pos": [
+            0.4,
+            0.08,
+            0.695
+          ],
+          "rpy_deg": [
+            0,
+            35,
+            -25
+          ]
+        },
+        {
+          "kind": "home",
+          "sides": "left"
+        }
+      ],
+      "accept": {
+        "cloth_moves": true
+      }
+    },
+    {
+      "id": "R1_hover",
+      "kind": "single",
+      "side": "right",
+      "speed": 0.05,
+      "linear": false,
+      "pos": [
+        0.37,
+        -0.23,
+        0.66
+      ],
+      "rpy_deg": [
+        0,
+        35,
+        25
+      ],
+      "note": "Right hand hovers above the RIGHT sleeve end."
+    },
+    {
+      "id": "R2_pinch_right_sleeve",
+      "kind": "single",
+      "side": "right",
+      "speed": 0.05,
+      "linear": false,
+      "pos": [
+        0.37,
+        -0.23,
+        0.638
+      ],
+      "rpy_deg": [
+        0,
+        35,
+        25
+      ],
+      "then": [
+        {
+          "kind": "grip",
+          "side": "right",
+          "action": "open"
+        },
+        {
+          "kind": "grip",
+          "side": "right",
+          "action": "grasp"
+        }
+      ],
+      "note": "Open the right gripper to 1.0, then pinch the right sleeve end. The operator's step 2: 右袖内折.",
+      "accept": {
+        "opening_min": {
+          "right": 0.031
+        }
+      }
+    },
+    {
+      "id": "R3a_sweep_right_1",
+      "kind": "single",
+      "side": "right",
+      "speed": 0.05,
+      "linear": true,
+      "pos": [
+        0.37,
+        -0.16,
+        0.648
+      ],
+      "rpy_deg": [
+        0,
+        35,
+        25
+      ]
+    },
+    {
+      "id": "R3b_sweep_right_2",
+      "kind": "single",
+      "side": "right",
+      "speed": 0.05,
+      "linear": true,
+      "pos": [
+        0.37,
+        -0.09,
+        0.656
+      ],
+      "rpy_deg": [
+        0,
+        35,
+        25
+      ]
+    },
+    {
+      "id": "R3c_sweep_right_3",
+      "kind": "single",
+      "side": "right",
+      "speed": 0.05,
+      "linear": true,
+      "pos": [
+        0.37,
+        -0.03,
+        0.664
+      ],
+      "rpy_deg": [
+        0,
+        35,
+        25
+      ],
+      "then": [
+        {
+          "kind": "grip",
+          "side": "right",
+          "action": "open"
+        },
+        {
+          "kind": "single",
+          "side": "right",
+          "speed": 0.05,
+          "linear": false,
+          "pos": [
+            0.37,
+            -0.03,
+            0.695
+          ],
+          "rpy_deg": [
+            0,
+            35,
+            25
+          ]
+        },
+        {
+          "kind": "home",
+          "sides": "right"
+        }
+      ],
+      "note": "Right sleeve folded to the centre line (not across it); release, lift clear, go home.",
+      "accept": {
+        "cloth_moves": true
+      }
+    },
+    {
+      "id": "F1_stage_half",
+      "kind": "both",
+      "speed": 0.05,
+      "linear": false,
+      "left": {
+        "pos": [
+          0.33,
+          0.18,
+          0.68
+        ],
+        "rpy_deg": [
+          0,
+          35,
+          -25
+        ]
+      },
+      "right": {
+        "pos": [
+          0.33,
+          -0.15,
+          0.68
+        ],
+        "rpy_deg": [
+          0,
+          35,
+          25
+        ]
+      },
+      "then": [
+        {
+          "kind": "grip",
+          "side": "left",
+          "action": "open"
+        },
+        {
+          "kind": "grip",
+          "side": "right",
+          "action": "open"
+        }
+      ],
+      "note": "Operator's step 3: both hands above the two side edges of the sleeve-folded garment, hands 14 cm apart.",
+      "accept": {
+        "updates": "cloth_measured = true"
+      }
+    },
+    {
+      "id": "F2_pinch_half",
+      "kind": "both",
+      "speed": 0.05,
+      "linear": false,
+      "left": {
+        "pos": [
+          0.33,
+          0.18,
+          0.638
+        ],
+        "rpy_deg": [
+          0,
+          35,
+          -25
+        ]
+      },
+      "right": {
+        "pos": [
+          0.33,
+          -0.15,
+          0.638
+        ],
+        "rpy_deg": [
+          0,
+          35,
+          25
+        ]
+      },
+      "then": [
+        {
+          "kind": "grip",
+          "side": "left",
+          "action": "grasp"
+        },
+        {
+          "kind": "grip",
+          "side": "right",
+          "action": "grasp"
+        }
+      ],
+      "note": "Both hands pinch the near half's side edges.",
+      "accept": {
+        "opening_min": {
+          "left": 0.028,
+          "right": 0.031
+        }
+      }
+    },
+    {
+      "id": "F3_fold_over",
+      "kind": "both",
+      "speed": 0.05,
+      "linear": false,
+      "left": {
+        "pos": [
+          0.47,
+          0.18,
+          0.7
+        ],
+        "rpy_deg": [
+          0,
+          35,
+          -25
+        ]
+      },
+      "right": {
+        "pos": [
+          0.47,
+          -0.15,
+          0.7
+        ],
+        "rpy_deg": [
+          0,
+          35,
+          25
+        ]
+      },
+      "note": "Lift the near half and carry it forward over the far half.",
+      "accept": {
+        "cloth_moves": true
+      }
+    },
+    {
+      "id": "F4_lay_down",
+      "kind": "both",
+      "speed": 0.05,
+      "linear": false,
+      "left": {
+        "pos": [
+          0.47,
+          0.18,
+          0.654
+        ],
+        "rpy_deg": [
+          0,
+          35,
+          -25
+        ]
+      },
+      "right": {
+        "pos": [
+          0.47,
+          -0.15,
+          0.654
+        ],
+        "rpy_deg": [
+          0,
+          35,
+          25
+        ]
+      },
+      "then": [
+        {
+          "kind": "both",
+          "speed": 0.05,
+          "linear": false,
+          "left": {
+            "pos": [
+              0.47,
+              0.18,
+              0.638
+            ],
+            "rpy_deg": [
+              0,
+              35,
+              -25
+            ]
+          },
+          "right": {
+            "pos": [
+              0.47,
+              -0.15,
+              0.638
+            ],
+            "rpy_deg": [
+              0,
+              35,
+              25
+            ]
+          }
+        },
+        {
+          "kind": "grip",
+          "side": "left",
+          "action": "open"
+        },
+        {
+          "kind": "grip",
+          "side": "right",
+          "action": "open"
+        },
+        {
+          "kind": "both",
+          "speed": 0.05,
+          "linear": false,
+          "left": {
+            "pos": [
+              0.47,
+              0.18,
+              0.7
+            ],
+            "rpy_deg": [
+              0,
+              35,
+              -25
+            ]
+          },
+          "right": {
+            "pos": [
+              0.47,
+              -0.15,
+              0.7
+            ],
+            "rpy_deg": [
+              0,
+              35,
+              25
+            ]
+          }
+        }
+      ],
+      "note": "Set the folded half down in two steps (a single descend at this x flips a branch), release, back up.",
+      "accept": {
+        "final": "garment is a folded rectangle with the collar half over the hem half"
+      }
+    },
+    {
+      "id": "F5_home",
+      "kind": "home",
+      "sides": "both",
+      "note": "Both arms home."
+    }
+  ],
+  "cloth_measured_note": "Measured 2026-12-10 on the re-laid shirt from head-camera pixels projected onto z=0.601 (camera-frame pixels, 544x448; far rows are near the horizon and uncertain): collar/near edge x 0.245-0.275, left sleeve tip about (0.40, +0.32), right sleeve tip about (0.36, -0.24), hem beyond x 0.53. The garment sits about 8 cm left of the robot's y=0."
+}

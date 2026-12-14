@@ -38,7 +38,7 @@ class App:
         if args.mode == "sim":
             from robot.simworld import SimWorld
             self.world = SimWorld(self.scene)
-        self.robot = Robot(args.mode, self.scene, self.log_dir, confirm=args.confirm, temp_guard=args.temp_guard,
+        self.robot = Robot(args.mode, self.scene, self.log_dir, confirm=args.confirm,
                            interface=args.interface, world=self.world, poses_path=Path(args.poses),
                            grip_kp=args.grip_kp, grip_kd=args.grip_kd,
                            ignore_gripper_fault=tuple(args.ignore_gripper_fault or ()))
@@ -215,9 +215,6 @@ def main():
     ap.add_argument("--poses", default=str(CONFIG_DIR / "poses.json"))
     ap.add_argument("--confirm", choices=("all", "none"), default="all",
                     help="real mode: ask on the server terminal before every motion (default all)")
-    ap.add_argument("--temp-guard", action="store_true",
-                    help="refuse to start >= 70 °C / trip >= 80 °C on arm and waist motors (default off: the operator "
-                         "relies on the motors' own fault protection; temperatures are reported in /state)")
     ap.add_argument("--interface", default="enp4s0")
     ap.add_argument("--fixed-lift", type=float, default=None,
                     help="fixed lift height (m): the lift may only go to this value, it is not changed during the task, "

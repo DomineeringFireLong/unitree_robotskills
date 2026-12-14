@@ -1,0 +1,749 @@
+{
+ "note": "Stage 2 (half fold, collar end over hem end), run on the real R1-D 2026-12-11. Grip held throughout; the result is usable but not tidy, see `result`. `exec` blocks go to `eef exec`, each entry of `carry` to `eef both` (run `both-check` before each one). Check the wrist image after align.",
+ "grasp_points": "side edges at the collar end, about 4 cm from the near corners, 1 cm inside the edge (operator photo 2.png, confirmed)",
+ "align_exec": {
+  "note": "S2 align",
+  "segments": [
+   {
+    "side": "left",
+    "speed": 0.05,
+    "waypoints": [
+     {
+      "pos": [
+       0.261,
+       0.083,
+       0.655
+      ],
+      "rpy_deg": [
+       0,
+       35,
+       -25
+      ],
+      "linear": false,
+      "gripper": 1.0
+     },
+     {
+      "pos": [
+       0.261,
+       0.083,
+       0.638
+      ],
+      "rpy_deg": [
+       0,
+       35,
+       -25
+      ],
+      "linear": false
+     }
+    ]
+   },
+   {
+    "side": "right",
+    "speed": 0.05,
+    "waypoints": [
+     {
+      "pos": [
+       0.268,
+       -0.179,
+       0.655
+      ],
+      "rpy_deg": [
+       0,
+       42,
+       25
+      ],
+      "linear": false,
+      "gripper": 1.0
+     },
+     {
+      "pos": [
+       0.268,
+       -0.179,
+       0.638
+      ],
+      "rpy_deg": [
+       0,
+       42,
+       25
+      ],
+      "linear": false
+     }
+    ]
+   }
+  ]
+ },
+ "grasp_exec": {
+  "note": "S2 grasp",
+  "segments": [
+   {
+    "side": "left",
+    "speed": 0.03,
+    "waypoints": [
+     {
+      "pos": [
+       0.261,
+       0.083,
+       0.615
+      ],
+      "rpy_deg": [
+       0,
+       35,
+       -25
+      ],
+      "linear": false,
+      "gripper": "grasp"
+     }
+    ]
+   },
+   {
+    "side": "right",
+    "speed": 0.03,
+    "waypoints": [
+     {
+      "pos": [
+       0.268,
+       -0.179,
+       0.625
+      ],
+      "rpy_deg": [
+       0,
+       42,
+       25
+      ],
+      "linear": false,
+      "gripper": "grasp"
+     }
+    ]
+   }
+  ]
+ },
+ "grasp_openings": {
+  "left": 0.032,
+  "right": 0.037
+ },
+ "carry": [
+  {
+   "note": "S2 lift test",
+   "speed": 0.05,
+   "linear": false,
+   "left": {
+    "pos": [
+     0.275,
+     0.083,
+     0.655
+    ],
+    "rpy_deg": [
+     0,
+     35,
+     -25
+    ]
+   },
+   "right": {
+    "pos": [
+     0.28,
+     -0.179,
+     0.665
+    ],
+    "rpy_deg": [
+     0,
+     42,
+     25
+    ]
+   }
+  },
+  {
+   "note": "S2 lift",
+   "speed": 0.05,
+   "linear": false,
+   "left": {
+    "pos": [
+     0.31,
+     0.083,
+     0.72
+    ],
+    "rpy_deg": [
+     0,
+     35,
+     -25
+    ]
+   },
+   "right": {
+    "pos": [
+     0.315,
+     -0.179,
+     0.72
+    ],
+    "rpy_deg": [
+     0,
+     42,
+     25
+    ]
+   }
+  },
+  {
+   "note": "S2 fwd",
+   "speed": 0.05,
+   "linear": false,
+   "left": {
+    "pos": [
+     0.38,
+     0.083,
+     0.72
+    ],
+    "rpy_deg": [
+     0,
+     35,
+     -25
+    ]
+   },
+   "right": {
+    "pos": [
+     0.38,
+     -0.179,
+     0.72
+    ],
+    "rpy_deg": [
+     0,
+     42,
+     25
+    ]
+   }
+  },
+  {
+   "note": "S2 fwd",
+   "speed": 0.05,
+   "linear": false,
+   "left": {
+    "pos": [
+     0.46,
+     0.083,
+     0.72
+    ],
+    "rpy_deg": [
+     0,
+     35,
+     -25
+    ]
+   },
+   "right": {
+    "pos": [
+     0.46,
+     -0.179,
+     0.72
+    ],
+    "rpy_deg": [
+     0,
+     42,
+     25
+    ]
+   }
+  },
+  {
+   "note": "S2 fwd",
+   "speed": 0.05,
+   "linear": false,
+   "left": {
+    "pos": [
+     0.52,
+     0.083,
+     0.72
+    ],
+    "rpy_deg": [
+     0,
+     35,
+     -25
+    ]
+   },
+   "right": {
+    "pos": [
+     0.52,
+     -0.179,
+     0.72
+    ],
+    "rpy_deg": [
+     0,
+     42,
+     25
+    ]
+   }
+  },
+  {
+   "note": "S2 down",
+   "speed": 0.05,
+   "linear": false,
+   "left": {
+    "pos": [
+     0.56,
+     0.083,
+     0.7
+    ],
+    "rpy_deg": [
+     0,
+     35,
+     -25
+    ]
+   },
+   "right": {
+    "pos": [
+     0.56,
+     -0.179,
+     0.7
+    ],
+    "rpy_deg": [
+     0,
+     42,
+     25
+    ]
+   }
+  },
+  {
+   "note": "S2 down",
+   "speed": 0.05,
+   "linear": false,
+   "left": {
+    "pos": [
+     0.56,
+     0.083,
+     0.65
+    ],
+    "rpy_deg": [
+     0,
+     35,
+     -25
+    ]
+   },
+   "right": {
+    "pos": [
+     0.56,
+     -0.179,
+     0.65
+    ],
+    "rpy_deg": [
+     0,
+     42,
+     25
+    ]
+   }
+  }
+ ],
+ "release": "`eef grip left open`, then `eef grip right open` (`grip both` is refused), then `eef both` up to z 0.70",
+ "result": "Length about 46 cm -> 23 cm (wrist projection, +-2 cm); folded block: near edge x 0.47, hem x 0.70, y +0.08 to -0.21. The collar edge fell back towards the robot, leaving a hollow at the neckline, and the top layer ends several cm short of the hem. x 0.60 is out of reach for both arms in this posture.",
+ "improve_next_time_untested": [
+  "lay the shirt about 5 cm closer to the robot",
+  "pinch nearer to the collar corners so less collar hangs behind the fingers"
+ ],
+ "v2_operator_method_2026-12-11": {
+  "note": "Operator's correction after v1 left the collar hanging back: carry 5 cm higher (z 0.77), then on the way down pull back a little and push forward again. Run on the real robot 2026-12-11: grip held throughout, the collar laid flat on top and the fold closed. This is the version to reuse.",
+  "grasp": {
+   "left": [
+    0.261,
+    0.083,
+    0.615
+   ],
+   "right": [
+    0.27,
+    -0.192,
+    0.625
+   ],
+   "openings": {
+    "left": 0.034,
+    "right": 0.037
+   }
+  },
+  "carry": [
+   {
+    "note": "S2 v2",
+    "speed": 0.05,
+    "linear": false,
+    "left": {
+     "pos": [
+      0.275,
+      0.083,
+      0.66
+     ],
+     "rpy_deg": [
+      0,
+      35,
+      -25
+     ]
+    },
+    "right": {
+     "pos": [
+      0.282,
+      -0.192,
+      0.66
+     ],
+     "rpy_deg": [
+      0,
+      42,
+      25
+     ]
+    }
+   },
+   {
+    "note": "S2 v2",
+    "speed": 0.05,
+    "linear": false,
+    "left": {
+     "pos": [
+      0.31,
+      0.083,
+      0.72
+     ],
+     "rpy_deg": [
+      0,
+      35,
+      -25
+     ]
+    },
+    "right": {
+     "pos": [
+      0.315,
+      -0.192,
+      0.72
+     ],
+     "rpy_deg": [
+      0,
+      42,
+      25
+     ]
+    }
+   },
+   {
+    "note": "S2 v2",
+    "speed": 0.06,
+    "linear": false,
+    "left": {
+     "pos": [
+      0.39,
+      0.083,
+      0.77
+     ],
+     "rpy_deg": [
+      0,
+      35,
+      -25
+     ]
+    },
+    "right": {
+     "pos": [
+      0.39,
+      -0.192,
+      0.77
+     ],
+     "rpy_deg": [
+      0,
+      42,
+      25
+     ]
+    }
+   },
+   {
+    "note": "S2 v2",
+    "speed": 0.06,
+    "linear": false,
+    "left": {
+     "pos": [
+      0.47,
+      0.083,
+      0.77
+     ],
+     "rpy_deg": [
+      0,
+      35,
+      -25
+     ]
+    },
+    "right": {
+     "pos": [
+      0.47,
+      -0.192,
+      0.77
+     ],
+     "rpy_deg": [
+      0,
+      42,
+      25
+     ]
+    }
+   },
+   {
+    "note": "S2 v2",
+    "speed": 0.06,
+    "linear": false,
+    "left": {
+     "pos": [
+      0.54,
+      0.083,
+      0.76
+     ],
+     "rpy_deg": [
+      0,
+      35,
+      -25
+     ]
+    },
+    "right": {
+     "pos": [
+      0.54,
+      -0.192,
+      0.76
+     ],
+     "rpy_deg": [
+      0,
+      42,
+      25
+     ]
+    }
+   },
+   {
+    "note": "S2 v2",
+    "speed": 0.05,
+    "linear": false,
+    "left": {
+     "pos": [
+      0.56,
+      0.083,
+      0.72
+     ],
+     "rpy_deg": [
+      0,
+      35,
+      -25
+     ]
+    },
+    "right": {
+     "pos": [
+      0.56,
+      -0.192,
+      0.72
+     ],
+     "rpy_deg": [
+      0,
+      42,
+      25
+     ]
+    }
+   },
+   {
+    "note": "S2 v2",
+    "speed": 0.05,
+    "linear": false,
+    "left": {
+     "pos": [
+      0.56,
+      0.083,
+      0.68
+     ],
+     "rpy_deg": [
+      0,
+      35,
+      -25
+     ]
+    },
+    "right": {
+     "pos": [
+      0.56,
+      -0.192,
+      0.68
+     ],
+     "rpy_deg": [
+      0,
+      42,
+      25
+     ]
+    }
+   },
+   {
+    "note": "S2 v2",
+    "speed": 0.05,
+    "linear": false,
+    "left": {
+     "pos": [
+      0.5,
+      0.083,
+      0.67
+     ],
+     "rpy_deg": [
+      0,
+      35,
+      -25
+     ]
+    },
+    "right": {
+     "pos": [
+      0.5,
+      -0.192,
+      0.67
+     ],
+     "rpy_deg": [
+      0,
+      42,
+      25
+     ]
+    }
+   },
+   {
+    "note": "S2 v2",
+    "speed": 0.04,
+    "linear": false,
+    "left": {
+     "pos": [
+      0.56,
+      0.083,
+      0.66
+     ],
+     "rpy_deg": [
+      0,
+      35,
+      -25
+     ]
+    },
+    "right": {
+     "pos": [
+      0.56,
+      -0.192,
+      0.66
+     ],
+     "rpy_deg": [
+      0,
+      42,
+      25
+     ]
+    }
+   },
+   {
+    "note": "S2 v2",
+    "speed": 0.04,
+    "linear": false,
+    "left": {
+     "pos": [
+      0.56,
+      0.083,
+      0.65
+     ],
+     "rpy_deg": [
+      0,
+      35,
+      -25
+     ]
+    },
+    "right": {
+     "pos": [
+      0.56,
+      -0.192,
+      0.65
+     ],
+     "rpy_deg": [
+      0,
+      42,
+      25
+     ]
+    }
+   }
+  ],
+  "carry_meaning": "lift -> up to 0.77 and forward -> down to 0.68 (collar touches the lower layer) -> pull back 6 cm to x 0.50 -> forward again to 0.56 -> lay down at 0.65",
+  "release": "grip left open, grip right open, then both up to 0.72 and back",
+  "reach": "x 0.57 at z 0.645 is out of reach; 0.56 is the limit in this posture"
+ },
+ "v3_wrist_flip_2026-12-11": {
+  "note": "v2 plus a forward wrist flip during the final push. Result: same as v2 -- the collar band still lies folded inside, top layer not fully flat. Not an improvement.",
+  "grasp": {
+   "left": [
+    0.261,
+    0.083,
+    0.615
+   ],
+   "right": [
+    0.272,
+    -0.19,
+    0.62
+   ],
+   "openings": {
+    "left": 0.035,
+    "right": 0.03
+   },
+   "right_note": "first right grasp at z 0.625 closed on air (0.023); 0.620 held"
+  },
+  "after_pullback": [
+   {
+    "x": 0.54,
+    "z": 0.68,
+    "pitch_L_R": [
+     45,
+     52
+    ]
+   },
+   {
+    "x": 0.56,
+    "z": 0.66,
+    "pitch_L_R": [
+     45,
+     52
+    ]
+   },
+   {
+    "x": 0.56,
+    "z": 0.65,
+    "pitch_L_R": [
+     35,
+     42
+    ]
+   }
+  ],
+  "reach": "pitch above ~45 (left) / ~52 (right) is refused near x 0.54-0.56; pitch 55+ refused everywhere tested; at x 0.56 z 0.65 only the base pitch 35/42 is reachable"
+ },
+ "v4_grasp_near_collar_2026-12-11": {
+  "note": "v2 carry, grasp moved to about 1-2 cm from the collar edge. Grip held (0.030 / 0.033). Result looks about the same as v2/v3: the band across the top layer is still visible. Awaiting operator judgement.",
+  "grasp": {
+   "left": [
+    0.25,
+    0.082,
+    0.615
+   ],
+   "right": [
+    0.25,
+    -0.19,
+    0.62
+   ],
+   "rpy_deg": {
+    "left": [
+     0,
+     35,
+     -25
+    ],
+    "right": [
+     0,
+     42,
+     25
+    ]
+   }
+  },
+  "carry": "same as v2 from x 0.262: 0.31/0.72 -> 0.39/0.77 -> 0.47/0.77 -> 0.54/0.76 -> 0.56/0.72 -> 0.56/0.68 -> 0.50/0.67 -> 0.56/0.66 -> 0.56/0.65",
+  "reach": "left at x 0.245-0.25 z 0.66 is refused (self-collision 14-15 mm < 20 mm, shoulder vs lift); come in from the side at z 0.638 instead"
+ },
+ "v5_pull_back_first_2026-12-11": {
+  "note": "Operator's last suggestion: after grasping, pull the cloth back toward the robot first, then lift and fold. Done as v4 grasp + pull back 3 cm at table height + v2 carry. Grip held (0.030 / 0.034). Result looks the same as v2-v4: the band across the top layer is still there.",
+  "grasp": {
+   "left": [
+    0.25,
+    0.082,
+    0.615
+   ],
+   "right": [
+    0.25,
+    -0.19,
+    0.62
+   ]
+  },
+  "pull_back": {
+   "to_x": 0.22,
+   "z": 0.625,
+   "speed": 0.03
+  },
+  "lift": "x 0.24 z 0.66 refused (left self-collision 18 mm); went straight to x 0.26 z 0.68, then the v2 carry from x 0.31 z 0.72",
+  "untested_ideas": [
+   "the band may be the collar rib whose middle dips below the shoulder corners; fixing it may need a separate move on the collar centre"
+  ]
+ }
+}

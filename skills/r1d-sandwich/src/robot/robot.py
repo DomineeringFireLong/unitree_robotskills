@@ -143,11 +143,11 @@ def orientation_candidates(spec: dict, R_now):
 class Robot:
     confirm_wait_s = 0.0   # total time spent waiting for the operator at _ask
 
-    def __init__(self, mode: str, scene: dict, log_dir: Path, confirm: str = "all", temp_guard: bool = True,
+    def __init__(self, mode: str, scene: dict, log_dir: Path, confirm: str = "all",
                  interface: str = "enp4s0", world=None, poses_path: Path | None = None,
                  grip_kp: float = G.GRIP_KP, grip_kd: float = G.GRIP_KD, ignore_gripper_fault=()):
         assert mode in ("sim", "shadow", "real")
-        self.mode, self.scene, self.confirm, self.temp_guard = mode, scene, confirm, temp_guard
+        self.mode, self.scene, self.confirm = mode, scene, confirm
         self.world = world
         self.log_dir = Path(log_dir)
         self.log_dir.mkdir(parents=True, exist_ok=True)
@@ -218,8 +218,6 @@ class Robot:
                 continue
             if m.motorstate & ~X.MOTOR_LINK_LOST:
                 bad.append(f"motor {i} fault 0x{m.motorstate:x}")
-            if self.temp_guard and m.temperature[0] >= X.TEMP_START_MAX:
-                bad.append(f"motor {i} {m.temperature[0]}°C >= {X.TEMP_START_MAX}°C")
         return "; ".join(bad) if bad else None
 
     # ------------------------------------------------------------------ state
@@ -247,9 +245,10 @@ class Robot:
                                     "holding": bool(holding), "grasping": grasping}
         if self.real_io is not None:
             st, age = self.real_io.read()
-            temps = [(i, int(st.motor_state[i].temperature[0])) for i in X.ARM_MOTORS + (X.WAIST_MOTOR,) + X.GRIPPER_MOTORS]
+            temps = [(i, int(st.motor_state[i].temperature[0]))
+                     for i in X.ARM_MOTORS + (X.WAIST_MOTOR,) + X.GRIPPER_MOTORS + X.HEAD_MOTORS]
             out.update(feedback_age_ms=round(age * 1e3, 1), mode_machine=int(st.mode_machine),
-                       temps_max_c=max(t for _, t in temps), hot_motors=[i for i, t in temps if t >= X.TEMP_START_MAX])
+                       temps_max_c=max(t for _, t in temps), hot_motors=[i for i, t in temps if t >= X.HOT_REPORT_C])
             if self.mode == "shadow":
                 rq = self.real_io.measured_q16()
                 out["real_tcp"] = p.tcp(rq[2:])
@@ -339,7 +338,7 @@ class Robot:
             wps = [np.r_[waist, path14[i]] for i in idx]
             if len(wps) < 2:
                 wps = [wps[0], wps[0]]
-        ex = G.StoppableExecutor(builder=self.builder, peak_rate=peak_rate, temp_guard=self.temp_guard,
+        ex = G.StoppableExecutor(builder=self.builder, peak_rate=peak_rate,
                                  stop_event=self.stop_event, drive_lift=path16 is not None,
                                  ignore_fault_motors=getattr(self, "ignore_fault", ()))
         extra = io.hold_extra()

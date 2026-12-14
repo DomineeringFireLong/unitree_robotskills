@@ -211,6 +211,10 @@ The rules the agent must follow are the "Hard rules" in [SKILL.md](SKILL.md). Fo
 The top level follows the [Agent Skills specification](https://agentskills.io/specification): `SKILL.md` plus
 `scripts/`, `references/` and `assets/`.
 
+The [R1-D fold-clothes skill](../r1d-fold-clothes/README.md) links to this skill's `src/ik/`, every file in
+`src/robot/` except `simworld.py`, and `assets/r1d/`. A change to those files changes both skills; preview
+both before running either on the robot.
+
 | Path | Contents |
 | --- | --- |
 | [SKILL.md](SKILL.md), [SKILL.zh.md](SKILL.zh.md) | Agent workflow: one run, the hard rules, what to read for which task |

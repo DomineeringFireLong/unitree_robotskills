@@ -61,7 +61,8 @@ motion requires a new explicit authorisation.
 fixed lift, so a route can be previewed at the height the task uses; without `--fixed-lift` it starts at
 `lift_m` from `assets/config/scene.json` (`0.665`).
 
-`--temp-guard` enables the service's `70 C` start refusal and `80 C` trip. It is off unless requested.
+Motor temperature never refuses or stops a motion. It is reported in `/state` as `temps_max_c` and `hot_motors`
+(motors at 70 C or above); the motors' own fault bits still trip the watchdog.
 
 For real mode, the service asks the operator to type `s` once before it connects, and the default
 `--confirm all` asks at the service terminal before each motion. It requires an interactive terminal. Any

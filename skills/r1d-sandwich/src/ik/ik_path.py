@@ -19,10 +19,14 @@ import pinocchio as pin
 
 from ik.kin import EE_FRAME, ReducedModel, pose_error
 from ik.quality import PostureChecker
-from ik.solvers import IKWeights, RoboKitIK, make_solver
+from ik.solvers import ANTHRO_POSTURE, IKWeights, RoboKitIK, joint_kind, make_solver
 
 SIDES = ("left", "right")
 LIMIT_MARGIN = 0.03
+# Weight of the human-like posture cost against joint travel when picking the goal solution: a swung-out upper
+# arm (shoulder roll ~1.9 rad from nominal) costs about 11 rad of travel, so the elbow-down branch wins even when
+# the arm has to swing over from a swung-out branch (2.0 kept the duck branch from a duck start, 2026-12-12).
+ANTHRO_SCORE = 6.0
 SELF_CLEARANCE = 0.02
 POS_TOL, ROT_TOL = 5e-3, 1.0           # m, deg at the goal (2 -> 5 mm 2026-11-20: agents burned turns on 2-4 mm misses)
 LINE_TOL = 5e-3                         # m off the straight line on the way
@@ -81,10 +85,17 @@ class Planner:
         self.dz = 0.0      # measured lift - self.lift: the lift is a pure vertical offset of everything above it
         self.lo = self.rm.lower + LIMIT_MARGIN
         self.hi = self.rm.upper - LIMIT_MARGIN
+        # human-like posture (ANTHRO_POSTURE, always on): per-joint weights on the distance from the nominal posture
+        self.nominal = self.rm.nominal_q()
+        self.anthro_w = np.array([ANTHRO_POSTURE.get(joint_kind(n), 1.0) for n in self.rm.active_names])
         names = [f.name for f in self.rm.model.frames]
         self.link_frames = {s: [self.rm.model.getFrameId(n) for n in names
                                 if n.startswith(s + "_") and n.endswith("_link")
                                 and any(k in n for k in ("elbow", "wrist"))] for s in SIDES}
+
+    def anthro_cost(self, q) -> float:
+        """ANTHRO_POSTURE-weighted joint distance (rad) from the nominal posture: large for swung-out upper arms."""
+        return float(np.sum(self.anthro_w * np.abs(np.asarray(q, float) - self.nominal)))
 
     def matches(self, lift, waist, tol=2e-3):
         """Usable for this lift/waist (any lift: set_lift shifts the frame; the waist must match)."""
@@ -136,8 +147,9 @@ class Planner:
         return gap, None
 
     def _obstacle_hit(self, q, side):
-        """Scene boxes (e.g. the toaster): TCP, fingertips and wrist/elbow links must stay outside each box grown by
-        margin_xy horizontally, unless they are at least margin_z above its top. Returns a reason or None."""
+        """Scene boxes (POST /scene obstacles, e.g. the sandwich toaster): TCP, fingertips and wrist/elbow links
+        must stay outside each box grown by margin_xy horizontally, unless they are at least margin_z above its top.
+        Returns a reason or None."""
         obs = self.scene.get("obstacles") or []
         if not obs:
             return None
@@ -212,8 +224,19 @@ class Planner:
         return None, mc, tg
 
     # ------------------------------------------------------------------ planning
-    def _goal_solve(self, q0, targets):
-        """Posture-checked goal: warm-started tracking first, global search if it misses or is flagged."""
+    def _goal_solve(self, q0, targets, hold=None):
+        """Posture-checked goal: warm-started tracking first, global search if it misses or is flagged.
+        hold: the arm that does not move ("left"/"right"); every candidate keeps its q0 joints, so the joint-space
+        path cannot swing it onto another elbow branch (its TCP target is its current pose, which q0 meets)."""
+        hold_idx = ([i for i, n in enumerate(self.rm.active_names) if n.startswith(hold + "_")]
+                    if hold else [])
+
+        def held(c):
+            c = np.array(c, float)
+            if hold_idx:
+                c[hold_idx] = np.asarray(q0, float)[hold_idx]
+            return c
+
         cands = []
         q = np.array(q0, float)
         for _ in range(6):
@@ -222,20 +245,33 @@ class Planner:
         for _ in range(8):
             q = self.fine.solve(targets, q, q).q
         cands.append(q)
+        # Always also solve from the human-like nominal posture: warm-starting only from q0 keeps whatever elbow
+        # branch the arm is already in (a swung-out "duck" posture would never be left).
+        alt = held(self.nominal)
+        for _ in range(6):
+            alt = held(self.track.solve(targets, alt, alt).q)
+        for _ in range(8):
+            alt = held(self.fine.solve(targets, alt, alt).q)
+        cands.append(alt)
+        cands = [held(c) for c in cands]
+
         def acceptable(c):
             pe, re = self._err(c, targets)
             return pe <= POS_TOL and re <= ROT_TOL and not np.any(c < self.lo) and not np.any(c > self.hi)
 
-        if not acceptable(q) or self.checker.evaluate(q)["flags"]:
+        def clean(c):
+            return acceptable(c) and not self.checker.evaluate(c)["flags"]
+
+        if not any(clean(c) for c in cands):      # global search only when no candidate is already good
             # multi-start: the sampled global search is random, one miss is not "unreachable" (11-17: a pose solved
             # to 0 mm but next to a joint limit was rejected every time on the server, accepted offline)
             seeds = [q0, self.rm.nominal_q(), q0, self.rm.nominal_q()]
             for sd in seeds:
-                alt = self.search.solve(targets, sd, sd).q
+                found = held(self.search.solve(targets, held(sd), held(sd)).q)
                 for _ in range(10):
-                    alt = self.fine.solve(targets, alt, alt).q
-                cands.append(alt)
-                if acceptable(alt) and not self.checker.evaluate(alt)["flags"]:
+                    found = held(self.fine.solve(targets, found, found).q)
+                cands.append(found)
+                if clean(found):
                     break
         best = None
         self.last_goal_miss = None     # why every candidate was rejected (for an honest refusal reason)
@@ -251,7 +287,8 @@ class Planner:
                                        f"{np.degrees(over[j]):.0f}° beyond its limit")
                 continue
             flags = self.checker.evaluate(c)["flags"]
-            score = float(np.sum(np.abs(c - q0))) + (2.0 if flags else 0.0)
+            # an unflagged candidate always beats a flagged one; among equals, travel + human-like posture decide
+            score = (bool(flags), float(np.sum(np.abs(c - q0))) + ANTHRO_SCORE * self.anthro_cost(c))
             if best is None or score < best[0]:
                 best = (score, c)
         return None if best is None else best[1]
@@ -292,7 +329,7 @@ class Planner:
                 q = self.fine.solve(goal_targets, q, q).q
             path.append(q.copy())
         else:
-            qg = self._goal_solve(q0, goal_targets)
+            qg = self._goal_solve(q0, goal_targets, hold=other)
             if qg is None:
                 if getattr(self, "last_goal_miss", None):
                     return PlanResult(False, f"no IK solution within the joint limits: {self.last_goal_miss}; "

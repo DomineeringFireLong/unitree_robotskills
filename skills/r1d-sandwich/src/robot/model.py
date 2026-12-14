@@ -23,13 +23,14 @@ HOLD = (13, 29, 30)
 ARM_KP = (200.0, 200.0, 160.0, 160.0, 120.0, 120.0, 120.0)
 ARM_KD = 8.0
 LIMITS = {
-    # Source limits intersected with official 2026-11-04 R1D wrist limits.
+    # Source limits intersected with the official 2026-11-04 R1D limits, except wrist pitch: its lower bound is the
+    # official R1-A7 -0.7854 (-45°) on both arms (the 11-04 file had -0.5236); assets/r1d/*.urdf match.
     "left_arm": (
-        (-3.1416, -0.22689, -1.9199, -0.97564, -1.9199, -0.5236, -1.5708),
+        (-3.1416, -0.22689, -1.9199, -0.97564, -1.9199, -0.7854, -1.5708),
         (2.0944, 2.4784, 1.9199, 2.1852, 1.9199, 0.5236, 1.5708),
     ),
     "right_arm": (
-        (-3.1416, -2.47849, -1.9199, -0.97564, -1.9199, -0.5236, -1.5708),
+        (-3.1416, -2.47849, -1.9199, -0.97564, -1.9199, -0.7854, -1.5708),
         (2.0944, 0.2268, 1.9199, 2.1852, 1.9199, 0.5326, 1.5708),
     ),
     "left_gripper": ((0.0,), (5.4,)),
@@ -57,7 +58,8 @@ ARM_TAU_LIMIT = (20.0, 20.0, 12.0, 12.0, 12.0, 4.0, 4.0)
 RIGHT_WRIST_PITCH_MAX = 0.5326  # rad = right wrist-pitch URDF upper limit, i.e. no extra cap
 # No faulty link on this robot; --ignore-link-loss then has no special motors.
 FAULTY_LINK_MOTORS = ()
-OFFICIAL_URDF_SHA256 ="39ad1a206c34c3deecd33745ccda0c0c94ece4195f674dfbaf950f567f08809c"
+# sha256 of assets/r1d/r1d.urdf: the 2026-11-04 official download (39ad1a20...) with wrist pitch lower -> -0.7854
+OFFICIAL_URDF_SHA256 = "e7c09119217ad6b93a7082f9ecf494143c437ca9453ed08fb91249e56424da51"
 # Use the intersection of source config and the downloaded official URDF limits.
 urdf = MODEL_DIR / "r1d.urdf"
 # Same kinematics and limits; arm mass/COM fitted to this robot's static joint torques.

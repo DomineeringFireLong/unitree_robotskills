@@ -1,0 +1,379 @@
+{
+ "note": "Stage 3 (second fold, after pulling the half-folded shirt 16 cm closer and rotating it 90 deg; see prior section 11), run on the real R1-D 2026-12-11. Same v2 carry as stage 2. Grip held all the way; the fold laid down at x 0.56. The operator touched the result right after, so its final look is not recorded.",
+ "grasp_points": "the two side edges at the near end, about 4 cm from the near edge (operator confirmed (0.29, +0.055) / (0.29, -0.176))",
+ "grasp": {
+  "left": [
+   0.294,
+   0.021,
+   0.612
+  ],
+  "right": [
+   0.29,
+   -0.176,
+   0.62
+  ],
+  "openings": {
+   "left": 0.033,
+   "right": 0.068
+  }
+ },
+ "left_grasp_note": "at the confirmed point (0.29, 0.055, 0.615) and at (0.292, 0.035, 0.615) the left hand closed on air (0.020): the fingertips sat at or outside the cloth edge. Moving 3.5 cm in and 3 mm lower held. Check the wrist image: the edge must be well between the fingers, not at the tip.",
+ "carry": [
+  {
+   "note": "S3",
+   "speed": 0.04,
+   "linear": false,
+   "left": {
+    "pos": [
+     0.3,
+     0.021,
+     0.66
+    ],
+    "rpy_deg": [
+     0,
+     35,
+     -25
+    ]
+   },
+   "right": {
+    "pos": [
+     0.3,
+     -0.176,
+     0.66
+    ],
+    "rpy_deg": [
+     0,
+     42,
+     25
+    ]
+   }
+  },
+  {
+   "note": "S3",
+   "speed": 0.05,
+   "linear": false,
+   "left": {
+    "pos": [
+     0.33,
+     0.021,
+     0.72
+    ],
+    "rpy_deg": [
+     0,
+     35,
+     -25
+    ]
+   },
+   "right": {
+    "pos": [
+     0.33,
+     -0.176,
+     0.72
+    ],
+    "rpy_deg": [
+     0,
+     42,
+     25
+    ]
+   }
+  },
+  {
+   "note": "S3",
+   "speed": 0.06,
+   "linear": false,
+   "left": {
+    "pos": [
+     0.4,
+     0.021,
+     0.77
+    ],
+    "rpy_deg": [
+     0,
+     35,
+     -25
+    ]
+   },
+   "right": {
+    "pos": [
+     0.4,
+     -0.176,
+     0.77
+    ],
+    "rpy_deg": [
+     0,
+     42,
+     25
+    ]
+   }
+  },
+  {
+   "note": "S3",
+   "speed": 0.06,
+   "linear": false,
+   "left": {
+    "pos": [
+     0.47,
+     0.021,
+     0.77
+    ],
+    "rpy_deg": [
+     0,
+     35,
+     -25
+    ]
+   },
+   "right": {
+    "pos": [
+     0.47,
+     -0.176,
+     0.77
+    ],
+    "rpy_deg": [
+     0,
+     42,
+     25
+    ]
+   }
+  },
+  {
+   "note": "S3",
+   "speed": 0.06,
+   "linear": false,
+   "left": {
+    "pos": [
+     0.54,
+     0.021,
+     0.76
+    ],
+    "rpy_deg": [
+     0,
+     35,
+     -25
+    ]
+   },
+   "right": {
+    "pos": [
+     0.54,
+     -0.176,
+     0.76
+    ],
+    "rpy_deg": [
+     0,
+     42,
+     25
+    ]
+   }
+  },
+  {
+   "note": "S3",
+   "speed": 0.05,
+   "linear": false,
+   "left": {
+    "pos": [
+     0.56,
+     0.021,
+     0.72
+    ],
+    "rpy_deg": [
+     0,
+     35,
+     -25
+    ]
+   },
+   "right": {
+    "pos": [
+     0.56,
+     -0.176,
+     0.72
+    ],
+    "rpy_deg": [
+     0,
+     42,
+     25
+    ]
+   }
+  },
+  {
+   "note": "S3",
+   "speed": 0.05,
+   "linear": false,
+   "left": {
+    "pos": [
+     0.56,
+     0.021,
+     0.68
+    ],
+    "rpy_deg": [
+     0,
+     35,
+     -25
+    ]
+   },
+   "right": {
+    "pos": [
+     0.56,
+     -0.176,
+     0.68
+    ],
+    "rpy_deg": [
+     0,
+     42,
+     25
+    ]
+   }
+  },
+  {
+   "note": "S3",
+   "speed": 0.05,
+   "linear": false,
+   "left": {
+    "pos": [
+     0.5,
+     0.021,
+     0.67
+    ],
+    "rpy_deg": [
+     0,
+     35,
+     -25
+    ]
+   },
+   "right": {
+    "pos": [
+     0.5,
+     -0.176,
+     0.67
+    ],
+    "rpy_deg": [
+     0,
+     42,
+     25
+    ]
+   }
+  },
+  {
+   "note": "S3",
+   "speed": 0.04,
+   "linear": false,
+   "left": {
+    "pos": [
+     0.56,
+     0.021,
+     0.66
+    ],
+    "rpy_deg": [
+     0,
+     35,
+     -25
+    ]
+   },
+   "right": {
+    "pos": [
+     0.56,
+     -0.176,
+     0.66
+    ],
+    "rpy_deg": [
+     0,
+     42,
+     25
+    ]
+   }
+  },
+  {
+   "note": "S3",
+   "speed": 0.04,
+   "linear": false,
+   "left": {
+    "pos": [
+     0.56,
+     0.021,
+     0.65
+    ],
+    "rpy_deg": [
+     0,
+     35,
+     -25
+    ]
+   },
+   "right": {
+    "pos": [
+     0.56,
+     -0.176,
+     0.65
+    ],
+    "rpy_deg": [
+     0,
+     42,
+     25
+    ]
+   }
+  }
+ ],
+ "release": "grip left open, grip right open, then both up to 0.72",
+ "temps_max_c": "73-74 throughout",
+ "redo_swing_rotation_2026-12-11": {
+  "rotation_method": "user's method: both hands grip the SAME (near, folded) edge, swing 90 deg clockwise in 15 deg steps at z 0.632 speed 0.05 (L start (0.48,0.04,0.617) R (0.48,-0.15,0.622)); then 20 deg clockwise correction gripping the +y long edge. Pinch-rotation of opposite sides is REJECTED (kneads cloth uneven).",
+  "block_after_rotation": "x 0.26-0.55, y +0.03..-0.21",
+  "grasp": {
+   "left": [
+    0.31,
+    0.0,
+    0.612
+   ],
+   "right": [
+    0.31,
+    -0.19,
+    0.62
+   ],
+   "align_z": 0.638,
+   "openings": [
+    0.053,
+    0.036
+   ]
+  },
+  "carry_xz_same_for_both": [
+   [
+    0.31,
+    0.66
+   ],
+   [
+    0.33,
+    0.72
+   ],
+   [
+    0.4,
+    0.77
+   ],
+   [
+    0.47,
+    0.77
+   ],
+   [
+    0.54,
+    0.76
+   ],
+   [
+    0.56,
+    0.72
+   ],
+   [
+    0.56,
+    0.68
+   ],
+   [
+    0.5,
+    0.67
+   ],
+   [
+    0.56,
+    0.66
+   ],
+   [
+    0.56,
+    0.655
+   ]
+  ],
+  "notes": "(0.56,0.65) fails both-check with right y -0.19; 0.655 ok. Grips held all the way, max temp 75C. Result: folded block at x ~0.46-0.60."
+ }
+}
