@@ -12,7 +12,7 @@
     <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache--2.0-blue.svg" alt="License"></a>
     <a href="#demo"><img src="https://img.shields.io/badge/Robots-R1--D%20%7C%20R1--7a%20%7C%20G1--D%20%7C%20...-black" alt="Robots"></a>
     <a href="#skills"><img src="https://img.shields.io/badge/Models-DeepSeek%20%7C%20Qwen%20%7C%20Claude%20%7C%20GPT%20%7C%20...-6A5ACD" alt="Models"></a>
-    <a href="skills/"><img src="https://img.shields.io/badge/Skills-18-2E8B57" alt="Skills"></a>
+    <a href="skills/"><img src="https://img.shields.io/badge/Skills-13-2E8B57" alt="Skills"></a>
   </p>
 </div>
 
@@ -25,7 +25,7 @@
 3. **Several robots**: supports [R1-D](https://www.unitree.com/R1-D), [R1-7a](https://www.unitree.com/R1-7a), [G1-D](https://www.unitree.com/G1-D) and more; click a model to open its product page.
 4. **Several models**: supports DeepSeek, Qwen, Claude, GPT and other model families.
 5. **Several agent harnesses**: supports DeepSeek-Harness, Claude Code, Codex and other agent harnesses.
-6. **Many tasks, with room for more**: 18 skills across 15 kinds of task, with more to come, for hands-on trials, embodied AI research and real-world validation.
+6. **Many tasks, with room for more**: 13 skills across 10 kinds of task, with more to come, for hands-on trials, embodied AI research and real-world validation.
 
 <p align="center">
   <img src="assets/architecture.png" alt="RobotSkills architecture: agent harnesses and models on top, the Unitree RobotSkills library in the middle, and the R1-D, R1-7a and G1-D robots below" width="100%">
@@ -70,39 +70,15 @@
       <p><b>Sandwich making</b><br>R1-D (Fable5.2)</p>
     </td>
     <td align="center" colspan="2" width="33%">
-      <img src="assets/preview_open_curtain_r1d.webp" alt="Open the curtain" width="100%">
-      <p><b>Open the curtain</b><br>R1-D (Fable5.2)</p>
+      <a href="assets/demo_tidy_bedroom_r1d.mp4"><img src="assets/preview_tidy_bedroom_r1d.webp" alt="Tidy the bedroom" width="100%"></a>
+      <p><b>Tidy the bedroom</b><br>R1-D (Fable5.2)</p>
     </td>
   </tr>
   <tr>
-    <td align="center" colspan="2" width="33%">
-      <img src="assets/preview_put_empty_bottle_in_bin_r1d.webp" alt="Put an empty bottle in the bin" width="100%">
-      <p><b>Put an empty bottle in the bin</b><br>R1-D (Fable5.2)</p>
-    </td>
-    <td align="center" colspan="2" width="33%">
-      <img src="assets/preview_put_laundry_in_hamper_r1d.webp" alt="Put laundry in the hamper" width="100%">
-      <p><b>Put laundry in the hamper</b><br>R1-D (Fable5.2)</p>
-    </td>
-    <td align="center" colspan="2" width="33%">
-      <img src="assets/preview_put_shoes_on_rack_r1d.webp" alt="Put shoes on the rack" width="100%">
-      <p><b>Put shoes on the rack</b><br>R1-D (Fable5.2)</p>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" colspan="2" width="33%">
-      <img src="assets/preview_straighten_pillow_r1d.webp" alt="Straighten the pillow" width="100%">
-      <p><b>Straighten the pillow</b><br>R1-D (Fable5.2)</p>
-    </td>
-    <td align="center" colspan="2" width="33%">
-      <img src="assets/preview_tidy_quilt_r1d.webp" alt="Tidy the quilt" width="100%">
-      <p><b>Tidy the quilt</b><br>R1-D (Fable5.2)</p>
-    </td>
     <td align="center" colspan="2" width="33%">
       <img src="assets/preview_microwave_bread.webp" alt="Microwave bread heating on R1-D" width="100%">
       <p><b>Microwave bread heating</b><br>R1-D (Fable5.2)</p>
     </td>
-  </tr>
-  <tr>
     <td align="center" colspan="2" width="33%">
       <img src="assets/preview_fold_cloth_r1d.webp" alt="Shirt folding on R1-D" width="100%">
       <p><b>Shirt folding</b><br>R1-D (Fable5.2)</p>
@@ -111,12 +87,12 @@
       <img src="assets/preview_marker_sort.webp" alt="Marker sorting on R1-7a" width="100%">
       <p><b>Marker sorting</b><br>R1-7a (Fable5.2)</p>
     </td>
+  </tr>
+  <tr>
     <td align="center" colspan="2" width="33%">
       <img src="assets/preview_bathroom_tidy.webp" alt="Bathroom counter tidy on R1-7a" width="100%">
       <p><b>Bathroom counter tidy</b><br>R1-7a (Fable5.2)</p>
     </td>
-  </tr>
-  <tr>
     <td align="center" colspan="2" width="33%">
       <img src="assets/preview_draw.webp" alt="Painting on G1-D" width="100%">
       <p><b>Painting</b><br>G1-D (GPT6-Astra)</p>
@@ -125,12 +101,12 @@
       <img src="assets/preview_gomoku.webp" alt="Gomoku on G1-D" width="100%">
       <p><b>Gomoku</b><br>G1-D (GPT6-Astra)</p>
     </td>
+  </tr>
+  <tr>
     <td align="center" colspan="2" width="33%">
       <img src="assets/preview_chess.webp" alt="Chinese chess on G1-D" width="100%">
       <p><b>Chinese chess</b><br>G1-D (GPT6-Astra)</p>
     </td>
-  </tr>
-  <tr>
     <td align="center" colspan="2" width="33%">
       <img src="assets/preview_fold_cloth_g1d.webp" alt="Shirt folding on G1-D" width="100%">
       <p><b>Shirt folding</b><br>G1-D (Gemini4-Neon)</p>
@@ -153,12 +129,7 @@ The full video includes all task demos. Demos are sped up, and part of the waiti
   <tr><td>Painting</td><td><a href="skills/r1d-draw/README.md">r1d-draw</a></td><td>R1-D</td><td>Claude Fable 5.2</td></tr>
   <tr><td>Chinese chess</td><td><a href="skills/r1d-chess/README.md">r1d-chess</a></td><td>R1-D</td><td>Claude Fable 5.2</td></tr>
   <tr><td>Sandwich making</td><td><a href="skills/r1d-sandwich/README.md">r1d-sandwich</a></td><td>R1-D</td><td>Claude Fable 5.2</td></tr>
-  <tr><td>Open the curtain</td><td><a href="skills/r1d-open-curtain/README.md">r1d-open-curtain</a></td><td>R1-D</td><td>Claude Fable 5.2</td></tr>
-  <tr><td>Put an empty bottle in the bin</td><td><a href="skills/r1d-put-empty-bottle-in-bin/README.md">r1d-put-empty-bottle-in-bin</a></td><td>R1-D</td><td>Claude Fable 5.2</td></tr>
-  <tr><td>Put laundry in the hamper</td><td><a href="skills/r1d-put-laundry-in-hamper/README.md">r1d-put-laundry-in-hamper</a></td><td>R1-D</td><td>Claude Fable 5.2</td></tr>
-  <tr><td>Put shoes on the rack</td><td><a href="skills/r1d-put-shoes-on-rack/README.md">r1d-put-shoes-on-rack</a></td><td>R1-D</td><td>Claude Fable 5.2</td></tr>
-  <tr><td>Straighten the pillow</td><td><a href="skills/r1d-straighten-pillow/README.md">r1d-straighten-pillow</a></td><td>R1-D</td><td>Claude Fable 5.2</td></tr>
-  <tr><td>Tidy the quilt</td><td><a href="skills/r1d-tidy-quilt/README.md">r1d-tidy-quilt</a></td><td>R1-D</td><td>Claude Fable 5.2</td></tr>
+  <tr><td>Tidy the bedroom</td><td><a href="skills/r1d-tidy-bedroom/README.md">r1d-tidy-bedroom</a></td><td>R1-D</td><td>Claude Fable 5.2</td></tr>
   <tr><td>Microwave bread heating</td><td><a href="skills/r1d-microwave-bread/README.md">r1d-microwave-bread</a></td><td>R1-D</td><td>Claude Fable 5.2</td></tr>
   <tr><td>Shirt folding</td><td><a href="skills/r1d-fold-clothes/README.md">r1d-fold-clothes</a></td><td>R1-D</td><td>Claude Fable 5.2</td></tr>
   <tr><td>Marker sorting</td><td><a href="skills/r17a-marker-sort/README.md">r17a-marker-sort</a></td><td>R1-7a</td><td>DeepSeek 4.1 Flash<br>Claude Fable 5.2<br>GPT-6.1 Terra</td></tr>
@@ -169,6 +140,8 @@ The full video includes all task demos. Demos are sped up, and part of the waiti
   <tr><td>Shirt folding</td><td><a href="skills/g1d-fold-cloth/README.md">g1d-fold-cloth</a></td><td>G1-D</td><td>Gemini4-Neon</td></tr>
   <tr><td colspan="4" align="center">More coming soon…</td></tr>
 </table>
+
+End-to-end hardware validation of the combined bedroom routine is pending.
 
 ## 4. Quick Start
 
@@ -200,12 +173,7 @@ unitree_robotskills/
     ├── r1d-draw/             # painting on R1-D: plans strokes from a reference image, measures the paper, then paints
     ├── r1d-chess/            # Chinese chess on R1-D: reads the board, picks a move with an engine, moves pieces with both arms
     ├── r1d-sandwich/         # sandwich making on R1-D: locates the ingredients from images and makes a sandwich with both arms
-    ├── r1d-open-curtain/     # curtain opening on R1-D: grips a fold and pulls the curtain open
-    ├── r1d-put-empty-bottle-in-bin/ # bottle disposal on R1-D: picks up an empty bottle and drops it into a bin
-    ├── r1d-put-laundry-in-hamper/ # laundry collection on R1-D: picks up laundry and drops it into a hamper
-    ├── r1d-put-shoes-on-rack/ # shoe storage on R1-D: picks up shoes and places them on a rack
-    ├── r1d-straighten-pillow/ # pillow arrangement on R1-D: grips both sides and aligns the pillow
-    ├── r1d-tidy-quilt/       # quilt tidying on R1-D: grips a loose corner and spreads it over the bed
+    ├── r1d-tidy-bedroom/     # bedroom tidying on R1-D: tidies the bed, shoes and laundry, opens the curtain and clears an empty bottle
     ├── r1d-microwave-bread/  # microwave bread heating on R1-D: drives to the microwave from camera images, heats the bread and serves the plate at the dining table
     ├── r1d-fold-clothes/     # shirt folding on R1-D: measures the cloth edges from head and wrist images and folds a flat T-shirt in four steps
     ├── r17a-marker-sort/     # marker sorting on R1-7a: puts scattered markers back into the box in colour-number order

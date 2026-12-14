@@ -6,12 +6,6 @@ Open a sliding curtain to the requested extent.
 
 ## Usage
 
-Load this directory in an Agent Skills client. In Claude Code, invoke `/r1d-open-curtain` with a configured Claude 5.2 model. [Skill instructions](SKILL.md)
+Use this subskill from the [bedroom routine](../../SKILL.md). Run commands in this directory. [Task instructions](SKILL.md)
 
 Physical operation requires the site controller and calibrated robot interfaces. Set `R1D_CONTROLLER_SOCKET` to its absolute socket path. [Controller setup](references/controller.md)
-
-## Demo
-
-Recorded task demonstration.
-
-[![Open the curtain](assets/preview.webp)](https://www.youtube.com/watch?v=-fgTYV2K5ZQ)

@@ -12,7 +12,7 @@
     <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache--2.0-blue.svg" alt="License"></a>
     <a href="#demo"><img src="https://img.shields.io/badge/Robots-R1--D%20%7C%20R1--7a%20%7C%20G1--D%20%7C%20...-black" alt="Robots"></a>
     <a href="#skills"><img src="https://img.shields.io/badge/Models-DeepSeek%20%7C%20Qwen%20%7C%20Claude%20%7C%20GPT%20%7C%20...-6A5ACD" alt="Models"></a>
-    <a href="skills/"><img src="https://img.shields.io/badge/Skills-18-2E8B57" alt="Skills"></a>
+    <a href="skills/"><img src="https://img.shields.io/badge/Skills-13-2E8B57" alt="Skills"></a>
   </p>
 </div>
 
@@ -25,7 +25,7 @@
 3. **多款机器人**：支持 [R1-D](https://www.unitree.com/cn/R1-D)、[R1-7a](https://www.unitree.com/cn/R1-7a)、[G1-D](https://www.unitree.com/cn/G1-D) 等，点击型号可查看产品介绍。
 4. **多种模型**：支持 DeepSeek、Qwen、Claude、GPT 等系列模型。
 5. **多种 Agent 框架**：支持 DeepSeek-Harness、Claude Code、Codex 等 Agent 框架。
-6. **多种任务，持续扩展**：现有 18 个技能、15 类任务，并会持续增加；可用于上手体验、具身智能研究和落地验证。
+6. **多种任务，持续扩展**：现有 13 个技能、10 类任务，并会持续增加；可用于上手体验、具身智能研究和落地验证。
 
 <p align="center">
   <img src="assets/architecture.zh.png" alt="RobotSkills 架构图：上层是 Agent 框架与模型，中间是 Unitree RobotSkills 技能库，下层是 R1-D、R1-7a 与 G1-D 机器人" width="100%">
@@ -70,39 +70,15 @@
       <p><b>三明治制作</b><br>R1-D（Fable5.2）</p>
     </td>
     <td align="center" colspan="2" width="33%">
-      <img src="assets/preview_open_curtain_r1d.webp" alt="打开窗帘" width="100%">
-      <p><b>打开窗帘</b><br>R1-D (Fable5.2)</p>
+      <a href="assets/demo_tidy_bedroom_r1d.mp4"><img src="assets/preview_tidy_bedroom_r1d.webp" alt="整理卧室" width="100%"></a>
+      <p><b>整理卧室</b><br>R1-D (Fable5.2)</p>
     </td>
   </tr>
   <tr>
-    <td align="center" colspan="2" width="33%">
-      <img src="assets/preview_put_empty_bottle_in_bin_r1d.webp" alt="空瓶入桶" width="100%">
-      <p><b>空瓶入桶</b><br>R1-D (Fable5.2)</p>
-    </td>
-    <td align="center" colspan="2" width="33%">
-      <img src="assets/preview_put_laundry_in_hamper_r1d.webp" alt="衣服入篓" width="100%">
-      <p><b>衣服入篓</b><br>R1-D (Fable5.2)</p>
-    </td>
-    <td align="center" colspan="2" width="33%">
-      <img src="assets/preview_put_shoes_on_rack_r1d.webp" alt="鞋子上架" width="100%">
-      <p><b>鞋子上架</b><br>R1-D (Fable5.2)</p>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" colspan="2" width="33%">
-      <img src="assets/preview_straighten_pillow_r1d.webp" alt="摆正枕头" width="100%">
-      <p><b>摆正枕头</b><br>R1-D (Fable5.2)</p>
-    </td>
-    <td align="center" colspan="2" width="33%">
-      <img src="assets/preview_tidy_quilt_r1d.webp" alt="整理被子" width="100%">
-      <p><b>整理被子</b><br>R1-D (Fable5.2)</p>
-    </td>
     <td align="center" colspan="2" width="33%">
       <img src="assets/preview_microwave_bread.zh.webp" alt="R1-D 微波炉加热面包" width="100%">
       <p><b>微波炉加热面包</b><br>R1-D（Fable5.2）</p>
     </td>
-  </tr>
-  <tr>
     <td align="center" colspan="2" width="33%">
       <img src="assets/preview_fold_cloth_r1d.webp" alt="R1-D 叠衣" width="100%">
       <p><b>叠衣</b><br>R1-D（Fable5.2）</p>
@@ -111,12 +87,12 @@
       <img src="assets/preview_marker_sort.zh.webp" alt="R1-7a 马克笔整理" width="100%">
       <p><b>马克笔整理</b><br>R1-7a（Fable5.2）</p>
     </td>
+  </tr>
+  <tr>
     <td align="center" colspan="2" width="33%">
       <img src="assets/preview_bathroom_tidy.zh.webp" alt="R1-7a 洗漱台整理" width="100%">
       <p><b>洗漱台整理</b><br>R1-7a（Fable5.2）</p>
     </td>
-  </tr>
-  <tr>
     <td align="center" colspan="2" width="33%">
       <img src="assets/preview_draw.webp" alt="G1-D 绘画" width="100%">
       <p><b>绘画</b><br>G1-D（GPT6-Astra）</p>
@@ -125,12 +101,12 @@
       <img src="assets/preview_gomoku.webp" alt="G1-D 五子棋" width="100%">
       <p><b>五子棋</b><br>G1-D（GPT6-Astra）</p>
     </td>
+  </tr>
+  <tr>
     <td align="center" colspan="2" width="33%">
       <img src="assets/preview_chess.webp" alt="G1-D 中国象棋" width="100%">
       <p><b>中国象棋</b><br>G1-D（GPT6-Astra）</p>
     </td>
-  </tr>
-  <tr>
     <td align="center" colspan="2" width="33%">
       <img src="assets/preview_fold_cloth_g1d.webp" alt="G1-D 叠衣" width="100%">
       <p><b>叠衣</b><br>G1-D（Gemini4-Neon）</p>
@@ -153,12 +129,7 @@
   <tr><td>绘画</td><td><a href="skills/r1d-draw/README.zh.md">r1d-draw</a></td><td>R1-D</td><td>Claude Fable 5.2</td></tr>
   <tr><td>中国象棋</td><td><a href="skills/r1d-chess/README.zh.md">r1d-chess</a></td><td>R1-D</td><td>Claude Fable 5.2</td></tr>
   <tr><td>三明治制作</td><td><a href="skills/r1d-sandwich/README.zh.md">r1d-sandwich</a></td><td>R1-D</td><td>Claude Fable 5.2</td></tr>
-  <tr><td>打开窗帘</td><td><a href="skills/r1d-open-curtain/README.zh.md">r1d-open-curtain</a></td><td>R1-D</td><td>Claude Fable 5.2</td></tr>
-  <tr><td>空瓶入桶</td><td><a href="skills/r1d-put-empty-bottle-in-bin/README.zh.md">r1d-put-empty-bottle-in-bin</a></td><td>R1-D</td><td>Claude Fable 5.2</td></tr>
-  <tr><td>衣服入篓</td><td><a href="skills/r1d-put-laundry-in-hamper/README.zh.md">r1d-put-laundry-in-hamper</a></td><td>R1-D</td><td>Claude Fable 5.2</td></tr>
-  <tr><td>鞋子上架</td><td><a href="skills/r1d-put-shoes-on-rack/README.zh.md">r1d-put-shoes-on-rack</a></td><td>R1-D</td><td>Claude Fable 5.2</td></tr>
-  <tr><td>摆正枕头</td><td><a href="skills/r1d-straighten-pillow/README.zh.md">r1d-straighten-pillow</a></td><td>R1-D</td><td>Claude Fable 5.2</td></tr>
-  <tr><td>整理被子</td><td><a href="skills/r1d-tidy-quilt/README.zh.md">r1d-tidy-quilt</a></td><td>R1-D</td><td>Claude Fable 5.2</td></tr>
+  <tr><td>整理卧室</td><td><a href="skills/r1d-tidy-bedroom/README.zh.md">r1d-tidy-bedroom</a></td><td>R1-D</td><td>Claude Fable 5.2</td></tr>
   <tr><td>微波炉加热面包</td><td><a href="skills/r1d-microwave-bread/README.zh.md">r1d-microwave-bread</a></td><td>R1-D</td><td>Claude Fable 5.2</td></tr>
   <tr><td>叠衣</td><td><a href="skills/r1d-fold-clothes/README.zh.md">r1d-fold-clothes</a></td><td>R1-D</td><td>Claude Fable 5.2</td></tr>
   <tr><td>马克笔整理</td><td><a href="skills/r17a-marker-sort/README.zh.md">r17a-marker-sort</a></td><td>R1-7a</td><td>DeepSeek 4.1 Flash<br>Claude Fable 5.2<br>GPT-6.1 Terra</td></tr>
@@ -169,6 +140,8 @@
   <tr><td>叠衣</td><td><a href="skills/g1d-fold-cloth/README.zh.md">g1d-fold-cloth</a></td><td>G1-D</td><td>Gemini4-Neon</td></tr>
   <tr><td colspan="4" align="center">持续更新中…</td></tr>
 </table>
+
+整套卧室整理流程的端到端真机验证尚未完成。
 
 ## 4. 快速上手
 
@@ -200,12 +173,7 @@ unitree_robotskills/
     ├── r1d-draw/             # R1-D 绘画：按参考图规划笔画、测量纸面，再执行作画
     ├── r1d-chess/            # R1-D 中国象棋：看图识别棋局、引擎选着，双臂抓放走子
     ├── r1d-sandwich/         # R1-D 三明治制作：看图定位食材，双臂完成一份三明治
-    ├── r1d-open-curtain/     # R1-D 打开窗帘：识别可夹持的褶皱并拉开窗帘
-    ├── r1d-put-empty-bottle-in-bin/ # R1-D 空瓶入桶：抓取空瓶并投入垃圾桶
-    ├── r1d-put-laundry-in-hamper/ # R1-D 衣服入篓：抓取衣物并放入洗衣篓
-    ├── r1d-put-shoes-on-rack/ # R1-D 鞋子上架：抓取鞋子并放到鞋架上
-    ├── r1d-straighten-pillow/ # R1-D 摆正枕头：夹持枕头两侧并调整摆放
-    ├── r1d-tidy-quilt/       # R1-D 整理被子：夹起松散的被角并铺到床面上
+    ├── r1d-tidy-bedroom/     # R1-D 整理卧室：整理床铺、鞋子和衣物，拉开窗帘并清理空瓶
     ├── r1d-microwave-bread/  # R1-D 微波炉加热面包：看图开到微波炉前，加热面包后把盘子端到餐桌
     ├── r1d-fold-clothes/     # R1-D 叠衣：从头腕图像量出衣服边缘，分四步折叠平铺的短袖上衣
     ├── r17a-marker-sort/     # R1-7a 马克笔整理：把散落的马克笔按颜色编号插回笔盒

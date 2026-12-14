@@ -6,12 +6,6 @@
 
 ## 使用
 
-在支持 Agent Skills 的客户端加载本目录。在 Claude Code 中配置 Claude 5.2 后，调用 `/r1d-tidy-quilt`。[技能说明](SKILL.zh.md)
+从[卧室整理入口](../../SKILL.zh.md)进入本子任务，在本目录运行命令。参见[操作说明](SKILL.zh.md)。
 
 真机运行需要现场控制器和已标定的机器人接口。将 `R1D_CONTROLLER_SOCKET` 设为控制器套接字的绝对路径。[控制器接入](references/controller.md)
-
-## 演示
-
-任务演示录像。
-
-[![整理被子](assets/preview.webp)](https://www.bilibili.com/video/BV1MRCtzHEDW/)
